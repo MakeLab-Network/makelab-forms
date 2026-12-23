@@ -1,0 +1,54 @@
+# Bakes the registration-form pages and publishes them on GitHub Pages.
+# Hourly, on demand, and whenever the switch or the bake tool changes.
+name: bake
+on:
+  schedule:
+    - cron: '17 * * * *'
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - 'switch.json'
+      - 'extra-codes.txt'
+      - 'tools/**'
+      - '.github/workflows/bake.yml'
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+concurrency:
+  group: bake
+  cancel-in-progress: false
+jobs:
+  bake:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Bake
+        run: node tools/bake.mjs
+      - name: Commit what changed
+        run: |
+          git config user.name "makelab-forms-bake"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A f index.json
+          git diff --cached --quiet || git commit -m "bake $(date -u +%Y-%m-%dT%H:%MZ)"
+          git push
+      - name: Assemble the site
+        run: |
+          mkdir _site
+          cp -r f index.json _site/
+          touch _site/.nojekyll
+          printf '<!doctype html><meta charset="utf-8"><meta name="robots" content="noindex"><title>MakeLab</title><p><a href="https://www.makelab.org.il/">makelab.org.il</a></p>\n' > _site/index.html
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+      - id: deploy
+        uses: actions/deploy-pages@v4

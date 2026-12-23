@@ -1,0 +1,1930 @@
+<!DOCTYPE html>
+<html dir="rtl" lang="he">
+<head>
+  <meta charset="utf-8">
+  <base target="_top">
+    
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <meta name="ml-static" content="MCT1077|1798066559314">
+  <title>הרשמה — MakeLab Talk: לצלם את הבלתי אפשרי – מבט מקרוב אל היקום</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <style>
+   
+  * { box-sizing: border-box; }
+  html, body {
+    margin: 0; padding: 0;
+    font-family: 'Heebo', 'Rubik', -apple-system, BlinkMacSystemFont, 'Segoe UI', Arial, sans-serif;
+    background: #ffffff;
+    color: #1f2d3d;
+    direction: rtl;
+    text-align: right;
+    -webkit-font-smoothing: antialiased;
+  }
+  .form-wrap {
+    max-width: 620px;
+    margin: 0 auto;
+    padding: 20px 18px 28px;
+  }
+
+   
+  .form-heading {
+    margin: 0 0 6px;
+    font-size: 26px;
+    font-weight: 700;
+    color: #26374b;
+    text-align: center;
+    line-height: 1.25;
+  }
+  .form-sub {
+    margin: 0 0 4px;
+    text-align: center;
+    color: #4b5563;
+    font-size: 15px;
+  }
+  .pay-note {
+    margin: 6px 0 22px;
+    text-align: center;
+    color: #d6336c;
+    font-size: 14.5px;
+    font-weight: 500;
+  }
+
+   
+  .field { margin-bottom: 18px; }
+  .lbl {
+    display: block;
+    font-size: 15px;
+    font-weight: 600;
+    color: #1f2d3d;
+    margin-bottom: 7px;
+  }
+  .lbl em { color: #dc2626; font-style: normal; margin-right: 3px; }
+
+  input[type=text], input[type=tel], input[type=email], input[type=number],
+  select, textarea {
+    width: 100%;
+    padding: 12px 14px;
+    border: 1px solid #cdd5df;
+    border-radius: 8px;
+    font-size: 16px;
+    font-family: inherit;
+    background: #fff;
+    color: #111827;
+  }
+  input:focus, select:focus, textarea:focus {
+    outline: none;
+    border-color: #46c257;
+    box-shadow: 0 0 0 3px rgba(70, 194, 87, 0.18);
+  }
+  textarea { resize: vertical; min-height: 70px; }
+
+   
+  .date-group { display: flex; flex-direction: column; gap: 10px; }
+  .date-option {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 12px 14px;
+    border: 1px solid #cdd5df;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: border-color .15s, background .15s;
+    font-size: 16px;
+  }
+  .date-option:hover { border-color: #46c257; background: #f6fdf7; }
+  .date-option input[type=radio] {
+    width: 18px; height: 18px;
+    accent-color: #46c257;
+    margin: 0; flex-shrink: 0;
+    cursor: pointer;
+  }
+  .date-option.selected { border-color: #46c257; background: #f0fbf1; }
+
+   
+  .date-option.full,
+  .date-option.setup {
+    opacity: .6;
+    cursor: not-allowed;
+    background: #f7f8fa;
+  }
+  .date-option.full:hover,
+  .date-option.setup:hover { border-color: #cdd5df; background: #f7f8fa; }
+  .date-option.full input[type=radio],
+  .date-option.setup input[type=radio] { cursor: not-allowed; }
+  .date-option.full span,
+  .date-option.setup span { color: #6b7280; }
+
+   
+  .date-option.waitlist { border-style: dashed; }
+  .date-option.waitlist.selected { border-style: solid; }
+
+  .date-note {
+    padding: 12px 14px;
+    color: #6b7280;
+    font-size: 14.5px;
+  }
+
+   
+  .check-row {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    margin-bottom: 18px;
+    font-size: 14.5px;
+    color: #374151;
+  }
+  .check-row input[type=checkbox] {
+    width: 18px; height: 18px;
+    accent-color: #46c257;
+    margin: 2px 0 0; flex-shrink: 0; cursor: pointer;
+  }
+
+   
+  .submit-note {
+    font-size: 13.5px;
+    color: #6b7280;
+    margin: 4px 0 14px;
+    line-height: 1.5;
+  }
+   
+  .submit-note.warn {
+    color: #d6336c;
+    font-weight: 700;
+    font-size: 14.5px;
+  }
+   
+  .lbl.date-headline {
+     
+    font-size: 24px;
+    font-weight: 700;
+    line-height: 1.3;
+    display: block;
+    margin-bottom: 6px;
+     
+    padding-inline: 15px;    
+     
+     
+    overflow-wrap: break-word;
+  }
+
+   
+  .submit {
+    display: block;             
+    box-sizing: border-box;     
+    text-decoration: none;      
+    text-align: center;         
+    width: 100%;
+    padding: 15px 18px;
+    background: #49c15a;
+    color: #0f2e18;
+    border: none;
+    border-radius: 8px;
+    font-size: 18px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background 0.15s;
+    font-family: inherit;
+  }
+  .submit:hover:not(:disabled) { background: #3fb350; }
+  .submit:disabled { background: #9fd6a8; color: #4b5563; cursor: wait; }
+
+   
+  .status {
+    padding: 11px 14px;
+    margin: 12px 0 6px;
+    border-radius: 8px;
+    font-size: 14.5px;
+  }
+  .status.info  { background: #eff6ff; color: #1d4ed8; }
+
+   
+  .spin {
+    display: inline-block;
+    width: 13px; height: 13px;
+    border: 2px solid #c7d7f5;
+    border-top-color: #1d4ed8;
+    border-radius: 50%;
+    animation: mlspin 0.8s linear infinite;
+    vertical-align: -2px;
+    margin-inline-end: 3px;
+  }
+  @keyframes mlspin { to { transform: rotate(360deg); } }
+  @media (prefers-reduced-motion: reduce) { .spin { animation-duration: 2.4s; } }
+  .status.error { background: #fef2f2; color: #b91c1c; }
+  .hidden { display: none; }
+
+   
+  #form-panel.submitted .field,
+  #form-panel.submitted .form-sub,
+  #form-panel.submitted .pay-note,
+  #form-panel.submitted .check-row {
+    opacity: .4;
+    pointer-events: none;
+  }
+
+  #success-panel {
+    text-align: center;
+    margin-top: 10px;
+    padding: 20px 0 4px;
+    border-top: 2px solid #e6f4e8;
+  }
+  .success-check {
+    font-size: 54px; color: #16a34a; line-height: 1; margin-bottom: 6px;
+  }
+  #success-panel h2 { margin: 0 0 14px; color: #26374b; font-size: 24px; }
+  .success-summary {
+    background: #f0fbf1;
+    border: 1px solid #cdeecf;
+    border-radius: 10px;
+    padding: 14px 16px;
+    text-align: right;
+    margin-bottom: 20px;
+    color: #1f2d3d;
+    line-height: 1.6;
+  }
+  .success-summary p { margin: 3px 0; }
+  .pay-cta {
+    background: #fff7f9;
+    border: 1px solid #f6c6d6;
+    border-radius: 10px;
+    padding: 16px 18px;
+    text-align: center;
+  }
+  .pay-cta h3 { margin: 0 0 8px; color: #d6336c; font-size: 18px; }
+  .pay-cta p { margin: 6px 0; color: #4b5563; font-size: 14.5px; }
+
+   
+  .waitlist-cta {
+    background: #f0fbf1;
+    border: 1px solid #cdeecf;
+    border-radius: 10px;
+    padding: 16px 18px;
+    text-align: center;
+  }
+  .waitlist-cta h3 { margin: 0 0 8px; color: #16794a; font-size: 18px; }
+  .waitlist-cta p { margin: 6px 0; color: #4b5563; font-size: 14.5px; line-height: 1.6; }
+  .btn-pay {
+    display: inline-block;
+    margin: 8px 0 4px;
+    padding: 13px 26px;
+    background: #49c15a;
+    color: #0f2e18 !important;
+    text-decoration: none;
+    border-radius: 8px;
+    font-weight: 700;
+    font-size: 16px;
+  }
+  .btn-pay:hover { background: #3fb350; }
+</style>
+</head>
+<body>
+  <div class="form-wrap">
+    
+        <div id="form-panel">
+      
+      
+
+      <form id="reg-form" onsubmit="return false;">
+        <div class="field">
+          
+          
+                    <span class="lbl date-headline">מועדים שעדיין זמינים לפעילות זו, נא לבחור. <em>*</em></span>
+          <div id="date-group" class="date-group"></div>
+        </div>
+
+        <div class="field">
+          <span class="lbl">שם פרטי ומשפחה <em>*</em></span>
+          <input type="text" id="fullName" required autocomplete="name">
+        </div>
+
+        <div class="field">
+          <span class="lbl">מספר טלפון <em>*</em></span>
+          <input type="tel" id="phone" required autocomplete="tel" inputmode="tel">
+        </div>
+
+        <div class="field">
+          <span class="lbl">כתובת מייל <em>*</em></span>
+          <input type="email" id="email" required autocomplete="email" dir="ltr">
+        </div>
+
+        <div class="field">
+          <span class="lbl">עיר מגורים <em>*</em></span>
+          <input type="text" id="city" required autocomplete="address-level2">
+        </div>
+
+        <div class="field">
+          <span class="lbl">מספר משתתפים <em>*</em></span>
+          <input type="number" id="participants" min="1" max="10" value="1" required>
+        </div>
+
+        
+        <div id="dynamic-fields"></div>
+
+        
+        <div id="consent-block"></div>
+
+        <div id="status" class="status hidden" aria-live="polite"></div>
+
+        
+        <p class="submit-note warn hidden" id="submit-note">שימו לב! ההרשמה לא הסתיימה! כדי לסיים את ההרשמה יש להשלים את התשלום בלינק שיופיע בדף הבא.</p>
+        
+                <button type="button" class="submit" id="submit-btn" onclick="onSubmit()">שליחה</button>
+        
+        
+        <div id="processing" class="pay-cta hidden">
+          <h3 style="margin:0 0 6px">מעבד את בקשתך…</h3>
+          <p style="margin:0">אנא אל תסגור/י את הדף עד שההרשמה תושלם.</p>
+        </div>
+
+        
+        <div id="dup-cta" class="pay-cta hidden">
+          <h3 id="dup-title" tabindex="-1" style="margin:0 0 10px">נראה שכבר התחלת הרשמה לפעילות הזו</h3>
+          <p id="dup-body" style="margin:0 0 14px;font-size:15px"></p>
+          <button type="button" class="submit" id="dup-add" style="margin-bottom:12px"
+                  onclick="onDupAdd()">כן, מעוניין להוסיף עוד משתתפ/ים</button>
+          <a class="submit" id="dup-pay" role="button" target="_blank" rel="noopener" href="#"
+             style="margin-bottom:12px;display:block;text-align:center"
+             onclick="return onDupPay(event)">לא שילמתי — תנו לי קישור לתשלום</a>
+          <button type="button" class="submit" id="dup-help" style="margin-bottom:12px"
+                  onclick="onDupHelp()">לא בטוח, אפשר לדבר עם מישהו?</button>
+          
+          <div id="dup-help-box" class="hidden" style="margin:4px 0 10px">
+            <p style="margin:0;font-size:14px;color:#374151">בעיות בתשלום? תמיכה בוואטסאפ:              <a href="https://wa.me/97235452654" target="_blank" rel="noopener" style="color:#16a34a;font-weight:700">שלח/י הודעה</a>
+              &nbsp;או התקשר/י: <a href="tel:&#43;97235452654" style="color:#16a34a;font-weight:700">03-5452654</a>
+            </p>
+          </div>
+          <p id="dup-note" style="margin:0;font-size:13px;color:#6b7280">אם התכוונת להירשם בכל זאת — הכפתור הראשון ירשום אותך, ואפשר ללחוץ עליו גם אחרי שלחצת על האחרים.</p>
+          <div id="dup-test-note" class="hidden" style="margin-top:10px;padding:8px;background:#f3e5f5;border-radius:6px;color:#4a148c;font-size:13px"></div>
+        </div>
+
+        
+        <div id="success-panel" class="hidden">
+          <div class="success-check" id="success-check">✓</div>
+          <h2 id="success-title" tabindex="-1">תודה! ההרשמה התקבלה</h2>
+          <div class="success-summary" id="success-summary"></div>
+
+          
+          <div id="pay-cta" class="pay-cta">
+            <h3>שלב הבא — תשלום</h3>
+            <p>תשלום הסדנה מתבצע באתר עיריית יהוד. נא להמשיך לדף התשלום:</p>
+            <a id="payment-link" class="btn-pay" target="_blank" rel="noopener" href="#" onclick="onPayClicked(event)">מעבר לדף התשלום ←</a>
+            <p>לאחר התשלום, ההרשמה הושלמה. נתראה בסדנה!</p>
+          </div>
+
+          
+          <div id="pay-missing" class="pay-cta hidden">
+            <h3>ההרשמה נשמרה — נתאם איתך את התשלום</h3>
+            <p>ההרשמה שלך נרשמה אצלנו בהצלחה. קישור התשלום לפעילות הזו עדיין לא מוגדר, ולכן ניצור איתך קשר להשלמת התשלום. אפשר גם לפנות אלינו:</p>
+            <p style="margin:6px 0">
+              <a href="https://wa.me/97235452654" target="_blank" rel="noopener" style="color:#16a34a;font-weight:700">שלח/י הודעה</a>
+              &nbsp;או התקשר/י: <a href="tel:&#43;97235452654" style="color:#16a34a;font-weight:700">03-5452654</a>
+            </p>
+          </div>
+
+          
+          <div id="pay-oneclick" class="pay-cta hidden">
+            <p style="font-size:16px">אנא השלם/י את התשלום באתר עיריית יהוד.</p>
+            <p style="font-size:16px">אם השלמת — הרשמתך הושלמה ואפשר לסגור את הדף.</p>
+            <p style="font-size:14px;color:#374151">בעיות בתשלום? תמיכה בוואטסאפ:              <a href="https://wa.me/97235452654" target="_blank" rel="noopener" style="color:#16a34a;font-weight:700">שלח/י הודעה</a>
+              &nbsp;או התקשר/י: <a href="tel:&#43;97235452654" style="color:#16a34a;font-weight:700">03-5452654</a>
+            </p>
+            
+            <p style="font-size:13px;color:#6b7280">אם דף התשלום לא נפתח —              <a id="payment-link-oneclick" target="_blank" rel="noopener" href="#" style="color:#d6336c">לחץ/י כאן</a>
+            </p>
+          </div>
+
+          
+          <div id="pay-opened" class="waitlist-cta hidden">
+            <div class="success-check" style="color:#16a34a">✓</div>
+            <h3>דף התשלום נפתח בחלון חדש</h3>
+            <p>יש להשלים את התשלום בחלון שנפתח כדי לסיים את ההרשמה. לאחר התשלום — נתראה בסדנה!</p>
+            <p style="font-size:13.5px;color:#6b7280">הדף לא נפתח? <a id="payment-link-again" target="_blank" rel="noopener" href="#" style="color:#d6336c">לחצו כאן לפתיחת דף התשלום</a></p>
+          </div>
+
+          
+          <div id="waitlist-cta" class="waitlist-cta hidden">
+            <h3>נוספת לרשימת ההמתנה</h3>
+            <p>תודה! הפרטים שלך נקלטו ונוספת לרשימת ההמתנה. הצוות שלנו ייצור איתך קשר אם יתפנה מקום.</p>
+          </div>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script>
+    var POC_DATES = [{"date":"19/01/2027","time":"18:30","code":"MCT1077","display":"יום שלישי, 19/01/2027 בשעה 18:30","full":false,"setup":false,"hidden":false,"sessionStatus":"open"}];
+    var PAYMENT_URL = "";
+    var HAS_PRICE = false;
+    
+    
+    
+    
+    
+    
+    
+    
+    var OWES_PAYMENT = !!PAYMENT_URL || HAS_PRICE === true;
+    
+    
+    
+    
+    
+    var UTM_QS = "";
+
+    
+
+    function withUtm(url) {
+      if (!url || !UTM_QS) return url;
+      var add = UTM_QS.split('&').filter(function (kv) {
+        var k = kv.split('=')[0];
+        return url.indexOf('?' + k + '=') < 0 && url.indexOf('&' + k + '=') < 0;
+      }).join('&');
+      if (!add) return url;
+      return url + (url.indexOf('?') >= 0 ? '&' : '?') + add;
+    }
+    var ACTIVITY_CODE = "MCT1077";
+    
+    
+    
+    
+    
+    var TEST_MODE = false;
+    
+    
+    var DUP_TEST = false;
+    var FORM_FIELDS = [{"key":"howHeard","label":"איך שמעת עלינו?","type":"select","required":false,"options":["חברים","פייסבוק","גוגל","אתר מייקלאב","MeetUp","שלט בעיר","אחר"],"columnHeader":"איך שמעת עלינו?","order":1,"defaultValue":"","min":"","max":""},{"key":"notes","label":"הערות","type":"textarea","required":false,"options":[],"columnHeader":"הערות","order":2,"defaultValue":"","min":"","max":""}];
+    var FORM_CORE = {"participants":{"defaultValue":1,"min":1,"max":10,"enabled":true},"consent":{"defaultValue":"","min":"","max":"","enabled":true}};
+    var FORM_CONSENT = {"ok":true,"key":"default","version":"v2","checkboxLabel":"קראתי ואני מאשר/ת את התנאים.","smallPrint":"אפשר לבטל את ההשתתפות מכל סיבה שהיא ולקבל החזר מלא ובתנאי שהביטול התבקש ואושר עד שבועיים לפני הפעילות. ביטול עד שבוע לפני הפעילות יזכה ב-50% החזר. ביטולים בשבוע האחרון לא יזכו בהחזר אלא אם המבטל יביא מישהו אחר שימלא את מקומו. הרישום והתשלום אינם מהווים אישור השתתפות. למארגנים הזכות לבטל רישום עקב חוסר מקום או מכל סיבה שהיא. המייקלאב מצולם ומוקלט, במהלך הפעילות מצולמים לעיתים תמונות וסרטונים שלעיתים מפורסמים ברשתות החברתיות ובפרסומים של המייקלאב (לא מועברים לצדדים שלישיים, לצילומי תקריב פנים וכו' מבקשים אישור מיוחד בנפרד) פרטי הקשר שמסרתם ישמשו גם לעדכונים על פעילויות מייקלאב. אפשר לבקש להפסיק בכל עת, ונכבד זאת.","linkText":"","linkUrl":"","enabled":true,"source":"config","enabledForActivity":true};
+    var T = {"intro":"להרשמה, יש למלא את הפרטים בטופס","paymentIntro":"התשלום יתבצע באתר עיריית יהוד מיד לאחר ההרשמה","dateLabel":"מועדים שעדיין זמינים לפעילות זו, נא לבחור.","labelFullName":"שם פרטי ומשפחה","labelPhone":"מספר טלפון","labelEmail":"כתובת מייל","labelCity":"עיר מגורים","labelParticipants":"מספר משתתפים","submitNote":"שימו לב! ההרשמה לא הסתיימה! כדי לסיים את ההרשמה יש להשלים את התשלום בלינק שיופיע בדף הבא.","submitButton":"שליחה","waitlistButton":"הוספה לרשימת ההמתנה","submittingNote":"רושם… נא להמתין בסבלנות","submittingNoteWaitlist":"רושם לרשימת ההמתנה… נא להמתין בסבלנות","successTitle":"תודה! ההרשמה התקבלה","successTitleWaitlist":"תודה! בקשתך התקבלה","payTitleUnfinished":"יש להמשיך לדף התשלום כדי להשלים את ההרשמה","payCtaTitle":"שלב הבא — תשלום","payCtaBody":"תשלום הסדנה מתבצע באתר עיריית יהוד. נא להמשיך לדף התשלום:","payButton":"מעבר לדף התשלום ←","payAfter":"לאחר התשלום, ההרשמה הושלמה. נתראה בסדנה!","payMissingTitle":"ההרשמה נשמרה — נתאם איתך את התשלום","payMissingBody":"ההרשמה שלך נרשמה אצלנו בהצלחה. קישור התשלום לפעילות הזו עדיין לא מוגדר, ולכן ניצור איתך קשר להשלמת התשלום. אפשר גם לפנות אלינו:","payOpenedTitle":"דף התשלום נפתח בחלון חדש","payOpenedBody":"יש להשלים את התשלום בחלון שנפתח כדי לסיים את ההרשמה. לאחר התשלום — נתראה בסדנה!","payNotOpened":"הדף לא נפתח?","payReopen":"לחצו כאן לפתיחת דף התשלום","waitlistTitle":"נוספת לרשימת ההמתנה","waitlistBody":"תודה! הפרטים שלך נקלטו ונוספת לרשימת ההמתנה. הצוות שלנו ייצור איתך קשר אם יתפנה מקום.","waitlistOption":"התאריכים לא מתאימים לי - הוסיפו אותי לרשימת ההמתנה","waitlistOptionShort":"הוסיפו אותי לרשימת ההמתנה","noDates":"אין כרגע מועדים מתוכננים לפעילות זו.","processingTitle":"מעבד את בקשתך…","processingBody":"אנא אל תסגור/י את הדף עד שההרשמה תושלם.","oneClickPayLine":"אנא השלם/י את התשלום באתר עיריית יהוד.","oneClickDoneLine":"אם השלמת — הרשמתך הושלמה ואפשר לסגור את הדף.","oneClickSupportLabel":"בעיות בתשלום? תמיכה בוואטסאפ:","oneClickSupportWa":"שלח/י הודעה","oneClickSupportOr":"או התקשר/י:","oneClickFallback":"אם דף התשלום לא נפתח —","oneClickFallbackLink":"לחץ/י כאן","__meta":{"source":"config","overrides":0}};   
+    var submittedWaitlist = false; 
+    
+    
+    var pendingDupConfirm = '';
+    
+    
+    var dupAddInFlight = false;
+
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    var ONE_CLICK_PAY_ = true;
+    var FUNNEL = {"url":"https://script.google.com/macros/s/AKfycbxGDctiYdAn_HD-9P0kuLzdUuPzfo0mmfs7c3CwPAWbIy0rprKZFyXkN4h40_8xYFcTyg/exec","mls":"","fbclid":"","fbp":"","path":"","utm":{"utm_source":"","utm_medium":"","utm_campaign":"","utm_id":"","utm_term":"","utm_content":""},"activity_code":"MCT1077","form_deployment":"funnel-beacons-v1"};
+        
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    var STATIC_API_ = "https://script.google.com/macros/s/AKfycbzWooioKsEVMKlFzc_0QI9VwDCEWuNXivXCblEmo8sAQWyChyN9UFYxQ6FSRhMXU0gKjA/exec";
+    var BAKED_AT_ = 1798066559314;
+    var staticUserPickedDate_ = false;
+    (function staticBoot_() {
+      var q = {};
+      try {
+        String(location.search || '').replace(/^[?]/, '').split('&').forEach(function (kv) {
+          if (!kv) return;
+          var i = kv.indexOf('=');
+          var k, v;
+          try {
+            k = decodeURIComponent(i < 0 ? kv : kv.slice(0, i));
+            v = i < 0 ? '' : decodeURIComponent(kv.slice(i + 1).replace(/[+]/g, ' '));
+          } catch (de) { return; }
+          if (!(k in q)) q[k] = v;          
+        });
+      } catch (e) {}
+      function pick(k, max) {
+        var v = q[k];
+        if (v === undefined || v === null) return '';
+        v = String(v).trim();
+        return (!v || v.length > max) ? '' : v;
+      }
+      var keys = ['utm_source', 'utm_medium', 'utm_campaign', 'utm_id', 'utm_term', 'utm_content'];
+      var parts = [], utm = {};
+      keys.forEach(function (k) {
+        var v = pick(k, 120);
+        utm[k] = v;
+        if (v) parts.push(encodeURIComponent(k) + '=' + encodeURIComponent(v));
+      });
+      UTM_QS = parts.join('&');
+      FUNNEL.mls = pick('mls', 64);
+      FUNNEL.fbclid = pick('fbclid', 400);
+      FUNNEL.fbp = pick('fbp', 128);
+      FUNNEL.path = pick('path', 200);
+      FUNNEL.utm = utm;
+      FUNNEL.form_deployment = "static-v1";
+      TEST_MODE = (q.test === '1' || String(q.test).toLowerCase() === 'true');
+      DUP_TEST = TEST_MODE && q.dup === '1';
+
+      
+      
+      if (TEST_MODE) {
+        try {
+          var wrap = document.querySelector('.form-wrap');
+          var tb = document.createElement('div');
+          tb.setAttribute('dir', 'rtl');
+          tb.style.cssText = 'background:#7b1fa2;color:#fff;padding:10px 12px;border-radius:8px;' +
+            'margin-bottom:12px;font-weight:700;line-height:1.5;font-size:14px';
+          tb.textContent = '🧪 מצב בדיקה (לצוות בלבד) — דף סטטי. ההרשמה תישמר בגיליון בדיקה (TEST_) ' +
+            'ולא בטבלת ההרשמות של הפעילות. לא נוצר משתמש ולא ייפתח דף תשלום.';
+          wrap.insertBefore(tb, wrap.firstChild);
+        } catch (be) {}
+      }
+
+      function mkRunner(ok, fail) {
+        return {
+          withSuccessHandler: function (f) { return mkRunner(f, fail); },
+          withFailureHandler: function (f) { return mkRunner(ok, f); },
+          submitRegistration: function (payload) {
+            
+            
+            
+            var done = false;
+            function bad(err) { if (done) return; done = true; if (fail) fail(err); }
+            try {
+              fetch(STATIC_API_, {
+                method: 'POST',
+                
+                
+                headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+                body: JSON.stringify({ op: 'submit', payload: payload })
+              }).then(function (r) {
+                if (!r.ok) throw new Error('HTTP ' + r.status);
+                return r.json();
+              }).then(function (res) {
+                if (done) return;
+                done = true;
+                if (ok) ok(res);
+              }).catch(function (err) { bad(err); });
+            } catch (err) { bad(err); }
+          }
+        };
+      }
+      window.google = { script: { run: mkRunner(null, null) } };
+    })();
+        var funnelSent = {};   
+    var REG_EVENT_SENT_ = {};   
+    
+    
+    
+    
+    var funnelSubmitAttempts_ = 0;
+    
+    
+    
+    var funnelPhoneSent_ = {};
+
+    function funnelUuid() {
+      try {
+        if (window.crypto && crypto.randomUUID) return crypto.randomUUID();
+        if (window.crypto && crypto.getRandomValues) {
+          var b = new Uint8Array(16);
+          crypto.getRandomValues(b);
+          b[6] = (b[6] & 0x0f) | 0x40;   
+          b[8] = (b[8] & 0x3f) | 0x80;
+          var h = [];
+          for (var i = 0; i < 16; i++) h.push((b[i] + 0x100).toString(16).slice(1));
+          return h.slice(0, 4).join('') + '-' + h.slice(4, 6).join('') + '-' +
+                 h.slice(6, 8).join('') + '-' + h.slice(8, 10).join('') + '-' +
+                 h.slice(10, 16).join('');
+        }
+      } catch (e) {}
+      return 'f' + Date.now().toString(36) + Math.random().toString(36).slice(2, 10);
+    }
+
+    
+
+    function funnelMls() {
+      if (FUNNEL && FUNNEL.mls) return FUNNEL.mls;
+      var KEY = 'mls:' + ((FUNNEL && FUNNEL.activity_code) || ACTIVITY_CODE || '_');
+      var TTL_MS = 7 * 24 * 60 * 60 * 1000;
+      try {
+        var raw = localStorage.getItem(KEY);
+        if (raw) {
+          var o = JSON.parse(raw);
+          if (o && o.id && o.t && (Date.now() - o.t) < TTL_MS) return o.id;
+        }
+      } catch (e) {}   
+      var id = funnelUuid();
+      try { localStorage.setItem(KEY, JSON.stringify({ id: id, t: Date.now() })); } catch (e) {}
+      return id;
+    }
+
+    
+
+    function funnelEmHash(email) {
+      return new Promise(function (resolve) {
+        try {
+          var e = String(email || '').trim().toLowerCase();
+          if (!e || !window.crypto || !crypto.subtle || !window.TextEncoder) return resolve('');
+          crypto.subtle.digest('SHA-256', new TextEncoder().encode(e))
+            .then(function (buf) {
+              var b = new Uint8Array(buf), s = '';
+              for (var i = 0; i < b.length; i++) s += (b[i] + 0x100).toString(16).slice(1);
+              resolve(s);
+            })
+            .catch(function () { resolve(''); });
+        } catch (err) { resolve(''); }
+      });
+    }
+
+    function funnelBeacon(event, extra) {
+      try {
+        if (!FUNNEL || !FUNNEL.url) return;
+        
+        
+        
+        
+        
+        
+        
+        if (TEST_MODE === true) return;
+        var body = {
+          event: event,
+          mls: funnelMls(),
+          activity_code: (FUNNEL.activity_code || ACTIVITY_CODE || ''),
+          fbclid: FUNNEL.fbclid || '',
+          fbp: FUNNEL.fbp || '',
+          form_deployment: FUNNEL.form_deployment || '',
+          
+          
+          
+          path: FUNNEL.path || ''
+        };
+        var u = FUNNEL.utm || {};
+        for (var k in u) { if (u[k]) body[k] = u[k]; }
+        if (extra) {
+          for (var k2 in extra) {
+            var v = extra[k2];
+            if (v !== undefined && v !== null && v !== '') body[k2] = v;
+          }
+        }
+        fetch(FUNNEL.url, {
+          method: 'POST',
+          mode: 'no-cors',
+          
+          
+          
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          
+          keepalive: true,
+          body: JSON.stringify(body)
+        }).catch(function () {});
+      } catch (e) {}
+    }
+
+    function funnelOnce(event, extra) {
+      if (funnelSent[event]) return;
+      funnelSent[event] = true;
+      funnelBeacon(event, extra);
+    }
+
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    var funnelLastField = '';
+    var funnelFieldKeys = (function () {
+      var s = { fullName: 1, phone: 1, email: 1, city: 1, participants: 1,
+                dateChoice: 1, 'consent-ok': 1 };
+      (FORM_FIELDS || []).forEach(function (f) { if (f && f.key) s[String(f.key)] = 1; });
+      return s;
+    })();
+
+    function funnelNoteFieldFrom(el) {
+      try {
+        if (!el) return;
+        var id = String(el.id || '');
+        
+        if (!id && String(el.name || '') === 'dateChoice') id = 'dateChoice';
+        var key = id.indexOf('wf-') === 0 ? id.slice(3) : id;
+        if (key && funnelFieldKeys[key]) funnelLastField = key;
+      } catch (e) {}
+    }
+
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    function funnelNotePhoneFrom(el) {
+      try {
+        if (!el) return;
+        var id = String(el.id || '');
+        var key = id.indexOf('wf-') === 0 ? id.slice(3) : id;
+        if (key !== 'phone') return;
+        var raw = String(el.value || '');
+        var digits = raw.replace(/\D/g, '');
+        if (digits.length < 9) return;                 
+        if (funnelPhoneSent_[digits]) return;          
+        funnelPhoneSent_[digits] = 1;
+        funnelBeacon('phone_entered', {
+          phone: raw,
+          session_date: (typeof selectedDate === 'function' ? selectedDate() : ''),
+          detail: { corrected: Object.keys(funnelPhoneSent_).length > 1 }
+        });
+      } catch (e) {}   
+    }
+
+    
+    
+    function funnelSendLastField() {
+      try {
+        if (!funnelLastField) return;          
+        if (!funnelSent['start']) return;      
+        if (funnelSent['submit']) return;      
+        funnelOnce('last_field', { detail: { field: funnelLastField } });
+      } catch (e) {}
+    }
+
+    
+    
+    
+    
+    
+    
+    
+    
+    (function wireFunnelBeacons() {
+      try {
+        funnelOnce('view');
+        var markStart = function () { funnelOnce('start'); };
+        
+        
+        document.addEventListener('focusin', markStart, true);
+        document.addEventListener('change', markStart, true);
+        
+        
+        document.addEventListener('blur', function (ev) {
+          funnelNoteFieldFrom(ev.target);
+          funnelNotePhoneFrom(ev.target);          
+        }, true);
+        document.addEventListener('change', function (ev) {
+          funnelNoteFieldFrom(ev.target);
+          funnelNotePhoneFrom(ev.target);
+        }, true);
+        window.addEventListener('pagehide', funnelSendLastField);
+        document.addEventListener('visibilitychange', function () {
+          if (document.visibilityState === 'hidden') funnelSendLastField();
+        });
+        
+        
+        
+        var again = document.getElementById('payment-link-again');
+        if (again) again.addEventListener('click', function (ev) { funnelPayClick('again', ev); });
+      } catch (e) {}
+    })();
+
+    
+    
+    
+    (function renderConsent() {
+      if (!FORM_CONSENT || !FORM_CONSENT.enabled) return;
+      var host = document.getElementById('consent-block');
+      if (!host) return;
+
+      if (FORM_CONSENT.smallPrint) {
+        var sp = document.createElement('p');
+        sp.className = 'submit-note';
+        sp.textContent = FORM_CONSENT.smallPrint;
+        host.appendChild(sp);
+      }
+
+      var row = document.createElement('label');
+      row.className = 'check-row';
+      var box = document.createElement('input');
+      box.type = 'checkbox';
+      box.id = 'consent-ok';
+      row.appendChild(box);
+
+      var txt = document.createElement('span');
+      txt.textContent = FORM_CONSENT.checkboxLabel;
+      if (FORM_CONSENT.linkUrl) {
+        txt.appendChild(document.createTextNode(' '));
+        var a = document.createElement('a');
+        a.href = FORM_CONSENT.linkUrl;
+        a.target = '_blank';
+        a.rel = 'noopener';
+        a.textContent = FORM_CONSENT.linkText || 'לתנאים המלאים';
+        txt.appendChild(a);
+      }
+      row.appendChild(txt);
+      host.appendChild(row);
+    })();
+
+    
+    
+    
+    (function applyCoreDefaults() {
+      var p = (FORM_CORE && FORM_CORE.participants) || null;
+      if (!p) return;
+      var el = document.getElementById('participants');
+      if (!el) return;
+      if (p.min !== '' && p.min != null) el.min = p.min;
+      if (p.max !== '' && p.max != null) el.max = p.max;
+      if (p.defaultValue !== '' && p.defaultValue != null) el.value = p.defaultValue;
+    })();
+
+    
+    (function renderDynamicFields() {
+      var host = document.getElementById('dynamic-fields');
+      (FORM_FIELDS || []).forEach(function (f) {
+        var wrap = document.createElement('div');
+        wrap.className = 'field';
+        var lbl = document.createElement('span');
+        lbl.className = 'lbl';
+        lbl.textContent = f.label;
+        if (f.required) {
+          var em = document.createElement('em');
+          em.textContent = ' *';
+          lbl.appendChild(em);
+        }
+        wrap.appendChild(lbl);
+
+        var input;
+        if (f.type === 'textarea') {
+          input = document.createElement('textarea');
+          input.rows = 3;
+        } else if (f.type === 'select') {
+          input = document.createElement('select');
+          var blank = document.createElement('option');
+          blank.value = '';
+          blank.textContent = '--';
+          input.appendChild(blank);
+          (f.options || []).forEach(function (o) {
+            var op = document.createElement('option');
+            op.value = o;
+            op.textContent = o;
+            input.appendChild(op);
+          });
+        } else {
+          input = document.createElement('input');
+          input.type = (f.type === 'number') ? 'number' : 'text';
+        }
+        input.id = 'wf-' + f.key;
+        input.setAttribute('data-wf-key', f.key);
+        if (f.required) input.required = true;
+
+        
+        
+        
+        if (f.type === 'number') {
+          if (f.min !== '' && f.min != null) input.min = f.min;
+          if (f.max !== '' && f.max != null) input.max = f.max;
+        }
+        if (f.defaultValue !== '' && f.defaultValue != null) {
+          if (f.type === 'select') {
+            if ((f.options || []).indexOf(f.defaultValue) !== -1) input.value = f.defaultValue;
+          } else {
+            input.value = f.defaultValue;
+          }
+        }
+        wrap.appendChild(input);
+        host.appendChild(wrap);
+      });
+    })();
+
+    function collectDynamicFields() {
+      var out = {};
+      var els = document.querySelectorAll('[data-wf-key]');
+      for (var i = 0; i < els.length; i++) {
+        out[els[i].getAttribute('data-wf-key')] = (els[i].value || '').trim();
+      }
+      return out;
+    }
+
+    
+    
+    
+    
+    
+    var WAITLIST_WITH_DATES = T.waitlistOption;
+    var WAITLIST_NO_DATES   = T.waitlistOptionShort;
+
+    function populateDates() {
+      var group = document.getElementById('date-group');
+      var dates = POC_DATES || [];
+      var openCount = 0;
+
+      if (dates.length === 0) {
+        var note = document.createElement('div');
+        note.className = 'date-note';
+        note.textContent = T.noDates;
+        group.appendChild(note);
+      }
+
+      dates.forEach(function(d) {
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        var inSetup = !!d.setup || !!d.hidden;
+        var blocked = !!d.full || (inSetup && TEST_MODE !== true);
+        if (!blocked) openCount++;
+        
+        
+        
+        
+        
+        var tag = d.hidden ? '  —  בהקמה-חבוי (נראה רק בבדיקה)'
+                : (d.setup ? '  —  בהקמה' : (d.full ? '  —  מלא' : ''));
+        addOption(group, d.display, d.display + tag, {
+          disabled: blocked, cls: inSetup ? 'setup' : (d.full ? 'full' : ''),
+          data: { date: d.date, time: d.time, code: d.code },
+        });
+      });
+
+      
+      var wl = openCount > 0 ? WAITLIST_WITH_DATES : WAITLIST_NO_DATES;
+      addOption(group, wl, wl, { cls: 'waitlist', data: { waitlist: '1' } });
+
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      if (openCount === 0) {
+        var wlRadio = group.querySelector('input[name=dateChoice][data-waitlist="1"]');
+        if (wlRadio) { wlRadio.checked = true; markSelected(); }
+      }
+    }
+    populateDates();
+
+        
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    function staticRefreshDates_() {
+      if (!STATIC_API_ || !window.fetch) return;
+      var u = STATIC_API_ + '?dates=1&activity=' + encodeURIComponent(ACTIVITY_CODE) +
+              (TEST_MODE === true ? '&test=1' : '');
+      function sig(a) {
+        return JSON.stringify((a || []).map(function (d) {
+          return [d.display, !!d.full, !!d.setup, !!d.hidden];
+        }));
+      }
+      fetch(u).then(function (r) { return r.json(); }).then(function (j) {
+        if (!j || j.ok !== true || !Array.isArray(j.dates)) return;
+        if (sig(j.dates) === sig(POC_DATES)) return;
+        if (funnelSubmitAttempts_ > 0) return;
+        var prev = selectedDate(), prevWl = selectedIsWaitlist();
+        POC_DATES = j.dates;
+        var group = document.getElementById('date-group');
+        while (group.firstChild) group.removeChild(group.firstChild);
+        populateDates();
+        if (staticUserPickedDate_) {
+          var radios = group.querySelectorAll('input[name=dateChoice]');
+          var hit = null;
+          for (var i = 0; i < radios.length; i++) {
+            if (radios[i].disabled) continue;
+            if (prevWl ? radios[i].getAttribute('data-waitlist') === '1' : radios[i].value === prev) {
+              hit = radios[i]; break;
+            }
+          }
+          if (hit) {
+            hit.checked = true;
+          } else {
+            staticUserPickedDate_ = false;
+            showStatus('המועד שנבחר כבר אינו זמין — נא לבחור מועד אחר', 'error');
+          }
+        }
+        markSelected();
+      }).catch(function () {});
+    }
+    document.getElementById('date-group').addEventListener('change', function () {
+      staticUserPickedDate_ = true;
+    }, true);
+    staticRefreshDates_();
+    
+    function addOption(group, value, label, opts) {
+      opts = opts || {};
+      var lbl = document.createElement('label');
+      lbl.className = 'date-option' + (opts.cls ? (' ' + opts.cls) : '');
+
+      var radio = document.createElement('input');
+      radio.type = 'radio';
+      radio.name = 'dateChoice';
+      radio.value = value;
+      if (opts.disabled) radio.disabled = true;
+      if (opts.data) {
+        for (var k in opts.data) { if (opts.data.hasOwnProperty(k)) radio.setAttribute('data-' + k, opts.data[k]); }
+      }
+      if (!opts.disabled) radio.addEventListener('change', markSelected);
+
+      var span = document.createElement('span');
+      span.textContent = label;
+
+      lbl.appendChild(radio);
+      lbl.appendChild(span);
+      group.appendChild(lbl);
+    }
+
+    function markSelected() {
+      var all = document.querySelectorAll('.date-option');
+      for (var k = 0; k < all.length; k++) all[k].classList.remove('selected');
+      var checked = document.querySelector('input[name=dateChoice]:checked');
+      if (checked && checked.parentNode) checked.parentNode.classList.add('selected');
+      
+      var wl = selectedIsWaitlist();
+      
+      
+      
+      toggleHidden('submit-note', wl || !OWES_PAYMENT);
+
+      
+      
+      
+      
+      
+      
+      
+      
+      var ctl = document.getElementById('submit-btn');
+      if (ctl) {
+        if (ctl.tagName === 'A') {
+          if (wl) { ctl.setAttribute('href', '#'); ctl.removeAttribute('target'); }
+          
+          
+          
+          
+          
+          
+          
+          else { ctl.setAttribute('href', withUtm(PAYMENT_URL)); ctl.setAttribute('target', '_blank'); }
+        }
+        
+        
+        
+        
+        ctl.textContent = wl ? T.waitlistButton
+                             : (ctl.tagName === 'A' ? T.payButton : T.submitButton);
+      }
+      reportHeight();
+    }
+
+    function selectedDate() {
+      var r = document.querySelector('input[name=dateChoice]:checked');
+      return r ? r.value : '';
+    }
+
+    function selectedIsWaitlist() {
+      var r = document.querySelector('input[name=dateChoice]:checked');
+      return !!(r && r.getAttribute('data-waitlist') === '1');
+    }
+
+    function onSubmit() {
+      var btn = document.getElementById('submit-btn');
+
+      var payload = {
+        fullName: val('fullName'),
+        phone: val('phone'),
+        email: val('email'),
+        city: val('city'),
+        dateChoice: selectedDate(),
+        participants: parseInt(val('participants'), 10) || 0,
+        fields: collectDynamicFields(),
+        activityCode: ACTIVITY_CODE,
+        isWaitlist: selectedIsWaitlist(),
+        
+        
+        
+        dupConfirm: pendingDupConfirm,
+        
+        
+        
+        dupTest: DUP_TEST === true,
+        
+        
+        useTestTab: TEST_MODE === true,
+        
+        
+        
+        
+        
+        mls: (FUNNEL && FUNNEL.mls) || '',
+        fbclid: (FUNNEL && FUNNEL.fbclid) || '',
+        fbp: (FUNNEL && FUNNEL.fbp) || '',
+        
+        
+        
+        path: (FUNNEL && FUNNEL.path) || '',
+        
+        
+        consent: (function () {
+          if (!FORM_CONSENT || !FORM_CONSENT.enabled) return null;
+          var el = document.getElementById('consent-ok');
+          return { accepted: !!(el && el.checked),
+                   key: FORM_CONSENT.key, version: FORM_CONSENT.version };
+        })(),
+      };
+
+      var required = ['fullName', 'phone', 'email', 'city', 'dateChoice', 'participants'];
+      for (var i = 0; i < required.length; i++) {
+        if (!payload[required[i]]) {
+          showStatus('נא למלא את כל שדות החובה (כולל בחירת מועד)', 'error');
+          return;
+        }
+      }
+      for (var j = 0; j < (FORM_FIELDS || []).length; j++) {
+        if (FORM_FIELDS[j].required && !payload.fields[FORM_FIELDS[j].key]) {
+          showStatus('נא למלא: ' + FORM_FIELDS[j].label, 'error');
+          return;
+        }
+      }
+      
+      
+      
+      
+      
+      if (String(payload.phone).replace(/\D/g, '').length < 1) {
+        showStatus('מספר הטלפון אינו תקין — יש להזין מספר טלפון עם ספרות (לדוגמה 0501234567)', 'error');
+        return;
+      }
+      if (String(payload.email).indexOf('@') === -1) {
+        showStatus('כתובת האימייל אינה תקינה — חייבת לכלול @ (לדוגמה name@example.com)', 'error');
+        return;
+      }
+      
+      
+      if (FORM_CONSENT && FORM_CONSENT.enabled &&
+          !(payload.consent && payload.consent.accepted)) {
+        showStatus('יש לאשר את התנאים כדי להשלים את ההרשמה', 'error');
+        return;
+      }
+
+      submittedWaitlist = selectedIsWaitlist();
+      btn.disabled = true;
+      
+      
+      
+      
+      showSubmitting(submittedWaitlist);
+      
+      
+      
+      if (submittedWaitlist) hide('submit-note');
+
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      try {
+        funnelSubmitAttempts_++;
+        funnelBeacon('submit_click', {
+          phone: val('phone'),
+          session_date: selectedDate(),
+          detail: { waitlist: !!submittedWaitlist, attempt: funnelSubmitAttempts_ }
+        });
+      } catch (eSc) {}   
+
+      google.script.run
+        .withSuccessHandler(onOk)
+        .withFailureHandler(onErr)
+        .submitRegistration(payload);
+
+      
+      
+      
+      
+      
+      
+      
+      return true;
+    }
+
+    
+
+    function onSubmitOneClick(ev) {
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      if (selectedIsWaitlist()) {
+        try { ev.preventDefault(); } catch (e0) {}
+        try { onSubmit(); } catch (e1) {}
+        return false;
+      }
+
+      
+      
+      
+      
+      
+      
+      if (TEST_MODE === true) {
+        try { ev.preventDefault(); } catch (e0b) {}
+        try { onSubmit(); } catch (e1b) {}
+        return false;
+      }
+
+      var started = false;
+      try { started = (onSubmit() === true); } catch (e) { started = false; }
+      if (!started) {
+        try { ev.preventDefault(); } catch (e2) {}
+        return false;            
+      }
+      
+      
+      
+      try { funnelPayRedirect(PAYMENT_URL, 'oneclick-newtab'); } catch (e3) {}
+      
+      try {
+        hide('submit-btn'); hide('submit-note');
+        var pr = document.getElementById('processing');
+        if (pr) pr.classList.remove('hidden');
+        reportHeight();
+      } catch (e4) {}
+      return true;
+    }
+
+    function onOk(res) {
+      if (!res || !res.ok) {
+        document.getElementById('submit-btn').disabled = false;
+        
+        
+        if (dupAddInFlight) {
+          dupAddInFlight = false;
+          var rb = document.getElementById('dup-add');
+          if (rb) rb.disabled = false;
+        }
+        showStatus('שגיאה: ' + ((res && res.error) || 'תגובה לא תקינה מהשרת'), 'error');
+        reportHeight();
+        return;
+      }
+
+      
+      
+      
+      
+      
+      
+      if (res.wrote === false && res.dup) {
+        pendingDupConfirm = '';          
+        document.getElementById('form-panel').classList.add('submitted');
+        hide('status'); hide('submit-note'); hide('submit-btn'); hide('processing');
+
+        var t1 = res.dup.tier === 1;
+        var dTitle = document.getElementById('dup-title');
+        var dBody = document.getElementById('dup-body');
+        
+        
+        
+        
+        if (dTitle) dTitle.textContent = t1 ? 'ההרשמה שלך כבר נשמרה' : 'נראה שכבר התחלת הרשמה לפעילות הזו';
+        if (dBody) dBody.textContent = t1
+          ? 'הטופס נשלח פעמיים, ולכן לא רשמנו אותך שוב. אם עוד לא שילמת — אפשר להמשיך לתשלום.'
+          : 'עוד לא רשמנו אותך שוב ושום דבר לא נשמר כרגע. מה נעשה?';
+
+        
+        
+        
+        
+        var payA = document.getElementById('dup-pay');
+        var dupTesting = (res.isTest === true || TEST_MODE === true);
+        if (payA) {
+          if (res.paymentUrl && !dupTesting) payA.href = withUtm(res.paymentUrl);
+          else hide('dup-pay');
+        }
+        if (dupTesting) {
+          var dtn = document.getElementById('dup-test-note');
+          if (dtn) {
+            dtn.textContent = '🧪 בדיקה — tier ' + res.dup.tier + ', פער ' + res.dup.gapSec +
+              ' שניות, שורות קיימות: ' + res.dup.liveCount + ' רגילות / ' +
+              res.dup.waitlistCount + ' המתנה. לא נכתבה שורה.' +
+              (res.paymentUrl ? ' קישור התשלום (לא נפתח בבדיקה): ' + res.paymentUrl : '');
+            dtn.classList.remove('hidden');
+          }
+        }
+
+        var dc = document.getElementById('dup-cta');
+        if (dc) dc.classList.remove('hidden');
+        try { if (dTitle && dTitle.focus) dTitle.focus({ preventScroll: true }); } catch (e) {}
+        reportHeight();
+        
+        
+        
+        try { if (dc) dc.scrollIntoView({ behavior: 'smooth', block: 'center' }); } catch (e) {}
+        try { parent.postMessage({ type: 'makelab-form-scrolltop' }, '*'); } catch (e) {}
+        try {
+          if (window.top && window.top !== parent) {
+            window.top.postMessage({ type: 'makelab-form-scrolltop' }, '*');
+          }
+        } catch (e) {}
+        return;
+      }
+
+      
+      
+      
+      document.getElementById('form-panel').classList.add('submitted');
+      hide('status'); hide('submit-note'); hide('submit-btn');
+      
+      hide('dup-cta');
+      dupAddInFlight = false;
+
+      var isWaitlist = submittedWaitlist;
+      var titleEl = document.getElementById('success-title');
+      var checkEl = document.getElementById('success-check');
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      var nothingToPay = !res.paymentUrl && res.hasPrice !== true;
+      if (isWaitlist || nothingToPay) {
+        
+        if (checkEl) { checkEl.textContent = '✓'; checkEl.style.color = ''; }
+        if (titleEl) {
+          titleEl.textContent = isWaitlist ? T.successTitleWaitlist : T.successTitle;
+          titleEl.style.color = '';
+        }
+      } else {
+        
+        
+        if (checkEl) { checkEl.textContent = '↓'; checkEl.style.color = '#d6336c'; }
+        if (titleEl) { titleEl.textContent = T.payTitleUnfinished; titleEl.style.color = '#d6336c'; }
+      }
+
+      var summary = '<p><strong>' + esc(res.echo.activityName) + '</strong></p>';
+      
+      if (!isWaitlist) summary += '<p>מועד: ' + esc(res.echo.dateChoice) + '</p>';
+      summary += '<p>נרשם/ת: ' + esc(res.echo.fullName) + ' (' + esc(res.echo.participants) + ' משתתפים)</p>';
+      
+      
+      if (res.ambiguous) summary += '<p style="color:#92600a;margin-top:8px">ℹ️ נאמת את הפרטים שלך מול המערכת ונחזור אליך אם צריך.</p>';
+      
+      
+      
+      if (res.isTest === true) {
+        summary += '<p style="margin-top:10px;padding:8px;background:#f3e5f5;border-radius:6px;color:#4a148c">' +
+          '🧪 <b>בדיקה בלבד</b> — נשמר בגיליון <span dir="ltr">' + esc(res.tab || 'TEST_') + '</span>' +
+          ' שורה ' + esc(res.row || '?') + '. לא נוצר משתמש, לא נרשם בלוג, לא נשלח דיווח לפייסבוק.' +
+          (res.paymentUrl
+            ? '<br>קישור התשלום של הפעילות (לא נפתח בבדיקה): <span dir="ltr" style="word-break:break-all">' + esc(res.paymentUrl) + '</span>'
+            : '<br>⚠️ לפעילות הזו אין קישור תשלום בטבלת סוגי התכנים.') +
+          '</p>';
+      } else if (TEST_MODE === true) {
+        
+        
+        summary += '<p style="margin-top:10px;padding:8px;background:#ffebee;border-radius:6px;color:#b71c1c">' +
+          '⛔ ביקשנו מצב בדיקה אבל השורה נכתבה לטבלה האמיתית (<span dir="ltr">' + esc(res.tab || '?') + '</span>' +
+          ' שורה ' + esc(res.row || '?') + '). יש למחוק אותה ולדווח ל־wix-reg.</p>';
+      }
+      document.getElementById('success-summary').innerHTML = summary;
+
+      
+      
+      
+      
+      
+      
+      
+      if (res.isTest === true || TEST_MODE === true) {
+        hide('pay-cta'); hide('pay-oneclick'); hide('pay-missing'); hide('waitlist-cta');
+      } else if (isWaitlist) {
+        hide('pay-cta');
+        var wc = document.getElementById('waitlist-cta'); if (wc) wc.classList.remove('hidden');
+      } else if (!res.paymentUrl) {
+        
+        
+        
+        
+        
+        
+        hide('pay-cta'); hide('pay-oneclick'); hide('waitlist-cta');
+        if (res.hasPrice) {
+          var pm = document.getElementById('pay-missing'); if (pm) pm.classList.remove('hidden');
+        }
+      } else if (ONE_CLICK_PAY_) {
+        
+        
+        var p1 = document.getElementById('pay-oneclick'); if (p1) p1.classList.remove('hidden');
+        hide('pay-cta'); hide('waitlist-cta');
+        var lk = document.getElementById('payment-link-oneclick');
+        if (lk) lk.href = withUtm(res.paymentUrl);
+      } else {
+        var pc = document.getElementById('pay-cta'); if (pc) pc.classList.remove('hidden');
+        hide('waitlist-cta');
+        document.getElementById('payment-link').href = withUtm(res.paymentUrl);
+      }
+
+      
+      
+      
+      try {
+        funnelEmHash(val('email')).then(function (h) {
+          funnelOnce('submit', {
+            phone: val('phone'),
+            em_hash: h,
+            session_date: selectedDate(),
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            detail: { waitlist: !!isWaitlist, reg: (res && res.regToken) || '' }
+          });
+        });
+      } catch (e) {}
+
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      try {
+        var regKey = (res && res.regToken) || '';
+        if (regKey && !REG_EVENT_SENT_[regKey] &&
+            res.isTest !== true && TEST_MODE !== true) {
+          REG_EVENT_SENT_[regKey] = true;
+          var regMsg = {
+            type: 'makelab-form-registered',
+            reg: regKey,
+            waitlist: !!isWaitlist,
+            paid: !!res.paymentUrl,
+            code: ACTIVITY_CODE || ''
+          };
+          try { parent.postMessage(regMsg, '*'); } catch (e2) {}
+          try {
+            if (window.top && window.top !== parent) window.top.postMessage(regMsg, '*');
+          } catch (e3) {}
+        }
+      } catch (e) {}
+
+      hide('processing');
+      var success = document.getElementById('success-panel');
+      success.classList.remove('hidden');
+
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      try {
+        var st = document.getElementById('success-title');
+        if (st && st.focus) st.focus({ preventScroll: true });
+      } catch (e) {}
+
+      reportHeight();
+      
+      
+      try { success.scrollIntoView({ behavior: 'smooth', block: 'center' }); } catch (e) {}
+      try { parent.postMessage({ type: 'makelab-form-scrolltop' }, '*'); } catch (e) {}
+      
+      
+      try {
+        if (window.top && window.top !== parent) {
+          window.top.postMessage({ type: 'makelab-form-scrolltop' }, '*');
+        }
+      } catch (e) {}
+
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      
+      if (!isWaitlist && res && res.paymentUrl && res.isTest !== true && TEST_MODE !== true) {
+        try {
+          parent.postMessage({
+            type: 'makelab-form-payment-ready',
+            url: withUtm(res.paymentUrl),
+            reg: (res && res.regToken) || ''
+          }, '*');
+        } catch (e) {}
+      }
+    }
+
+    
+
+    function funnelPayRedirect(url, via) {
+      try {
+        funnelBeacon('pay_redirect', {
+          detail: { via: (via ? String(via) : 'unlabelled'), host: hostOf(url) }
+        });
+      } catch (e) {}
+    }
+
+    function hostOf(u) {
+      try { return String(u || '').split('/')[2] || ''; } catch (e) { return ''; }
+    }
+
+    
+    
+    try {
+      window.addEventListener('message', function (ev) {
+        var d = ev && ev.data;
+        if (d && d.type === 'makelab-form-redirecting') funnelPayRedirect(d.url, 'parent-redirect');
+      }, false);
+    } catch (e) {}
+
+    function onErr(err) {
+      
+      
+      hide('processing');
+      var sb = document.getElementById('submit-btn');
+      if (sb) { sb.classList.remove('hidden'); sb.disabled = false; }
+      
+      
+      if (dupAddInFlight) {
+        dupAddInFlight = false;
+        var eb = document.getElementById('dup-add');
+        if (eb) eb.disabled = false;
+      }
+      
+      
+      
+      
+      
+      if (OWES_PAYMENT && !submittedWaitlist && !selectedIsWaitlist()) {
+        var sn = document.getElementById('submit-note'); if (sn) sn.classList.remove('hidden');
+      }
+      var msg = (err && err.message) ? err.message : String(err);
+      showStatus('שגיאת רשת: ' + msg, 'error');
+      reportHeight();
+    }
+
+    function val(id) { return (document.getElementById(id).value || '').trim(); }
+    function hide(id) { var el = document.getElementById(id); if (el) el.classList.add('hidden'); }
+    function toggleHidden(id, shouldHide) {
+      var el = document.getElementById(id);
+      if (!el) return;
+      if (shouldHide) el.classList.add('hidden'); else el.classList.remove('hidden');
+    }
+
+    
+    
+    
+    
+
+    function funnelPayClick(which, ev) {
+      try {
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        var via = 'unknown';
+        try { if (ev && typeof ev.detail === 'number') via = ev.detail > 0 ? 'mouse' : 'key'; }
+        catch (e2) {}
+        funnelBeacon('pay_click', {
+          session_date: selectedDate(),
+          detail: { link: which, via: via }
+        });
+      } catch (e) {}
+    }
+
+    function onPayClicked(ev) {
+      funnelPayClick('primary', ev);
+      hide('pay-cta');
+      var again = document.getElementById('payment-link-again');
+      var link = document.getElementById('payment-link');
+      if (again && link) again.href = link.href;
+      var po = document.getElementById('pay-opened');
+      if (po) po.classList.remove('hidden');
+      reportHeight();
+      try { if (po) po.scrollIntoView({ behavior: 'smooth', block: 'center' }); } catch (e) {}
+      return true;  
+    }
+
+    
+
+    function onDupAdd() {
+      pendingDupConfirm = 'add';
+      dupAddInFlight = true;
+      var b = document.getElementById('dup-add');
+      if (b) b.disabled = true;                    
+      
+      
+      
+      
+      
+      
+      onSubmit();
+    }
+
+    
+
+    function onDupPay(ev) {
+      reportHeight();
+      return true;
+    }
+
+     
+    function onDupHelp() {
+      var box = document.getElementById('dup-help-box');
+      if (box) box.classList.remove('hidden');
+      var b = document.getElementById('dup-help');
+      if (b) b.disabled = true;
+      reportHeight();
+    }
+
+    function showStatus(msg, cls) {
+      var s = document.getElementById('status');
+      s.className = 'status ' + cls;
+      s.textContent = msg;
+      s.classList.remove('hidden');
+      reportHeight();
+    }
+
+    
+
+    function showSubmitting(isWaitlist) {
+      var s = document.getElementById('status');
+      if (!s) return;
+      s.className = 'status info';
+      while (s.firstChild) s.removeChild(s.firstChild);
+      var dot = document.createElement('span');
+      dot.className = 'spin';
+      dot.setAttribute('aria-hidden', 'true');
+      s.appendChild(dot);
+      var txt = isWaitlist ? T.submittingNoteWaitlist : T.submittingNote;
+      s.appendChild(document.createTextNode(' ' + (txt || 'רושם…')));
+      s.classList.remove('hidden');
+      reportHeight();
+    }
+
+    function esc(s) {
+      return String(s).replace(/[&<>"']/g, function(c) {
+        return { '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[c];
+      });
+    }
+
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    function reportHeight() {
+      var h = Math.max(document.body.scrollHeight, document.documentElement.scrollHeight);
+      try { parent.postMessage({ type: 'makelab-form-height', height: h }, '*'); } catch (e) {}
+      try {
+        if (window.top && window.top !== parent) {
+          window.top.postMessage({ type: 'makelab-form-height', height: h }, '*');
+        }
+      } catch (e) {}
+    }
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    function tagPayButton() {
+      try {
+        var a = document.getElementById('submit-btn');
+        if (!a || typeof a.getAttribute !== 'function') return;
+        var raw = a.getAttribute('href') || '';     
+        if (!raw || raw.charAt(0) === '#') return;
+        a.setAttribute('href', withUtm(raw));
+      } catch (e) {}
+    }
+    tagPayButton();
+    window.addEventListener('load', tagPayButton);
+
+    window.addEventListener('load', reportHeight);
+    window.addEventListener('resize', reportHeight);
+    if (window.ResizeObserver) {
+      try { new ResizeObserver(reportHeight).observe(document.body); } catch (e) {}
+    }
+  </script>
+</body>
+</html>
