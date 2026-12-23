@@ -1,10 +1,10 @@
-<!-- MakeLab funnel snippet v3.13 · built 2026-12-24 by tests/build-snippet-v3.13.py
+<!-- MakeLab funnel snippet v3.14 · built 2026-12-24 by tests/build-snippet-v3.14.py
      COMMENTS STRIPPED so Wix's 15,000-char field is not spent on documentation.
      The annotated master, which is what you should READ and EDIT, is
-     WixRegistrationForm_Scripts/docs/wix-funnel-snippet-v3.13.txt in MakeLab-GAS. -->
+     WixRegistrationForm_Scripts/docs/wix-funnel-snippet-v3.14.txt in MakeLab-GAS. -->
 <script>
 (function () {
-  var SNIPPET_V = '3.13';
+  var SNIPPET_V = '3.14';
   var GA_CONV = 'AW-16768334010/eVMhCNanlcodELrx4bs-';   // Ads conversion action (empty = branch inert)
   var UA_ = navigator.userAgent || '';
   var IB_ = /Instagram/.test(UA_) ? 'ig' : /FBAN|FBAV/.test(UA_) ? 'fb'
@@ -110,7 +110,7 @@
   function st_(src, esc) {
     var m = /[?&]activity=([\w-]+)/.exec(src);
     if (!IDX || !(esc ? IDX.on : STAT) || !m || !IDX.codes[m[1]] ||
-        src.indexOf('script.google.com/macros') < 0 || /[?&]test=/.test(src)) return '';
+        src.indexOf('/macros/s/AKfycbzWooioKsEVMKlFzc') < 0 || /[?&]test=/.test(src)) return '';
     return SB + 'f/' + m[1] + '.html?' + src.split('?')[1];
   }
   function hideLoad_() {
