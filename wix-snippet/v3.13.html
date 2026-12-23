@@ -1,0 +1,339 @@
+<!-- MakeLab funnel snippet v3.13 · built 2026-12-24 by tests/build-snippet-v3.13.py
+     COMMENTS STRIPPED so Wix's 15,000-char field is not spent on documentation.
+     The annotated master, which is what you should READ and EDIT, is
+     WixRegistrationForm_Scripts/docs/wix-funnel-snippet-v3.13.txt in MakeLab-GAS. -->
+<script>
+(function () {
+  var SNIPPET_V = '3.13';
+  var GA_CONV = 'AW-16768334010/eVMhCNanlcodELrx4bs-';   // Ads conversion action (empty = branch inert)
+  var UA_ = navigator.userAgent || '';
+  var IB_ = /Instagram/.test(UA_) ? 'ig' : /FBAN|FBAV/.test(UA_) ? 'fb'
+          : UA_.indexOf('; wv)') >= 0 ? 'wv' : 'no';
+  var COLLECTOR = 'https://script.google.com/macros/s/AKfycbxGDctiYdAn_HD-9P0kuLzdUuPzfo0mmfs7c3CwPAWbIy0rprKZFyXkN4h40_8xYFcTyg/exec';
+  var UTM_KEYS  = ['utm_source','utm_medium','utm_campaign','utm_id','utm_term','utm_content'];
+  var TTL_MS    = 7 * 24 * 60 * 60 * 1000;
+  var CTA_TEXT  = /(רוצה|הרשמ|הירשמ|רישום|דברו|דבר איתי)/;
+  var page      = new URLSearchParams(window.location.search);
+
+  function cookie(name) {
+    try {
+      var m = document.cookie.match('(^|;)\\s*' + name + '\\s*=\\s*([^;]+)');
+      return m ? m.pop() : '';
+    } catch (e) { return ''; }
+  }
+
+  function uuid() {
+    try {
+      if (window.crypto && crypto.randomUUID) return crypto.randomUUID();
+      if (window.crypto && crypto.getRandomValues) {
+        var b = new Uint8Array(16); crypto.getRandomValues(b);
+        b[6] = (b[6] & 0x0f) | 0x40; b[8] = (b[8] & 0x3f) | 0x80;
+        var h = []; for (var i = 0; i < 16; i++) h.push((b[i] + 0x100).toString(16).slice(1));
+        return h.slice(0,4).join('') + '-' + h.slice(4,6).join('') + '-' + h.slice(6,8).join('')
+             + '-' + h.slice(8,10).join('') + '-' + h.slice(10,16).join('');
+      }
+    } catch (e) {}
+    return 'f' + Date.now().toString(36) + Math.random().toString(36).slice(2, 10);
+  }
+
+  var MLS = (function () {
+    var KEY = 'mls:' + window.location.pathname;
+    try {
+      var raw = localStorage.getItem(KEY);
+      if (raw) { var o = JSON.parse(raw);
+                 if (o && o.id && o.t && (Date.now() - o.t) < TTL_MS) return o.id; }
+    } catch (e) {}
+    var id = uuid();
+    try { localStorage.setItem(KEY, JSON.stringify({ id: id, t: Date.now() })); } catch (e) {}
+    return id;
+  })();
+
+  function fbcCookie() {
+    var c = cookie('_fbc') || '';
+    return /^fb\.\d+\.\d+\..+/.test(c) ? c : '';
+  }
+  function clickId() {
+    var urlId = page.get('fbclid') || '', ck = fbcCookie();
+    if (urlId) return (ck && ck.split('.').slice(3).join('.') === urlId) ? ck : urlId;
+    return ck;
+  }
+
+  var CTX = { mls: MLS, fbclid: clickId(), gclid: page.get('gclid') || '',
+              fbp: cookie('_fbp') || '',
+              path: window.location.pathname };
+  UTM_KEYS.forEach(function (k) { var v = page.get(k); if (v) CTX[k] = v; });
+
+  var SRC_RESTORED_ = false;
+  (function () {
+    var KEY_SRC = 'mlsrc', WIN_MS = 30 * 86400000;
+    var keep = UTM_KEYS.concat(['gclid']);
+    var tagged = false;
+    keep.forEach(function (k) { if (CTX[k]) tagged = true; });
+    try {
+      if (tagged) {
+        var rec = { t: Date.now(), v: {} };
+        keep.forEach(function (k) { if (CTX[k]) rec.v[k] = CTX[k]; });
+        localStorage.setItem(KEY_SRC, JSON.stringify(rec));
+        return;
+      }
+      var raw = localStorage.getItem(KEY_SRC);
+      if (!raw) return;
+      var old = JSON.parse(raw);
+      if (!old || !old.t || !old.v) return;
+      if (Date.now() - old.t > WIN_MS) return;
+      keep.forEach(function (k) { if (!CTX[k] && old.v[k]) { CTX[k] = old.v[k]; SRC_RESTORED_ = true; } });
+    } catch (e) {}
+  })();
+
+  function beacon(event, extra) {
+    try {
+      var body = { event: event };
+      for (var k in CTX) if (CTX[k]) body[k] = CTX[k];
+      if (extra) for (var k2 in extra) if (extra[k2] !== undefined && extra[k2] !== '') body[k2] = extra[k2];
+      if (!body.detail || typeof body.detail !== 'object') body.detail = {};
+      body.detail.ib = IB_;
+      if (SRC_RESTORED_) body.detail.r = 1;   // campaign restored from a previous visit
+      fetch(COLLECTOR, {
+        method: 'POST', mode: 'no-cors', keepalive: true,
+        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+        body: JSON.stringify(body)
+      }).catch(function () {});
+    } catch (e) {}
+  }
+
+  var sentVisible = false;
+  var formSpoke = false;
+  var ESC_EL = null, HINT_EL = null, LOAD_EL = null;
+  var SPOKE_MS = 0;   // ms from navigation start to the form's first accepted message
+  var SB = 'https://makelab-network.github.io/makelab-forms/';
+  var IDX = null, STAT = false, WN = 0;
+  function st_(src, esc) {
+    var m = /[?&]activity=([\w-]+)/.exec(src);
+    if (!IDX || !(esc ? IDX.on : STAT) || !m || !IDX.codes[m[1]] ||
+        src.indexOf('script.google.com/macros') < 0 || /[?&]test=/.test(src)) return '';
+    return SB + 'f/' + m[1] + '.html?' + src.split('?')[1];
+  }
+  function hideLoad_() {
+    try { if (LOAD_EL && LOAD_EL.parentNode) LOAD_EL.parentNode.removeChild(LOAD_EL); } catch (e) {}
+    LOAD_EL = null;
+  }
+  function escLink_(f, txt, css, mark) {
+    var a = document.createElement('a');
+    a.href = f.getAttribute('src') || '';
+    a.target = '_blank'; a.rel = 'noopener';
+    a.textContent = txt;
+    a.setAttribute('style', css);
+    a.setAttribute('data-ml-escape', mark);
+    a.addEventListener('click', function () {
+      try { var s = FORM_FRAME.getAttribute('src'); a.href = st_(s, 1) || s || a.href; } catch (e) {}
+      beacon('escape_click');
+    });
+    return a;
+  }
+  function placeEsc_(f) {
+    var box = (f.closest && f.closest('[id^="comp-"]')) || f.parentElement;
+    if (!box || !box.parentNode || box.getAttribute('data-ml-esc')) return;
+    var fh = f.offsetHeight;
+    if (fh < 200) return;   // not laid out yet: a later pass retries
+    var par = box.parentNode, kids = par.children;
+    for (var i = kids.length - 1; i >= 0; i--) {
+      if (kids[i].getAttribute('data-ml-escape')) par.removeChild(kids[i]);
+    }
+    box.setAttribute('data-ml-esc', '1');
+    var a = escLink_(f, 'יש בעיה עם הטופס? לחצו כאן לפתיחתו בדף נפרד',
+      'display:block;box-sizing:border-box;width:min(92%,460px);margin:14px auto 6px;' +
+      'padding:14px 18px;border-radius:10px;background:#1f5f8b;color:#fff;font-size:19px;' +
+      'font-weight:bold;line-height:1.35;text-align:center;text-decoration:none;direction:rtl;', '2');
+    var top = null, hint = null;
+    if (IB_ !== 'no') {
+      top = escLink_(f, 'הטופס לא נטען? לחצו כאן לפתיחת טופס ההרשמה',
+        'display:none;text-align:center;font-size:16px;' +
+        'font-weight:bold;margin:0 0 8px;padding:12px;border-radius:8px;' +
+        'background:#1f5f8b;color:#fff;text-decoration:none;', '1');
+      hint = document.createElement('div');
+      hint.textContent = 'אם גם כך לא נפתח — פתחו את הדף בדפדפן (תפריט ⋯ ← פתח בדפדפן)';
+      hint.setAttribute('style', 'display:none;text-align:center;font-size:13px;' +
+        'margin:0 0 12px;color:#555;');
+      hint.setAttribute('data-ml-escape', 'h');
+    }
+    var bh = box.style.height, ih = f.style.height;
+    f.style.height = fh + 'px'; box.style.height = 'auto';
+    box.appendChild(a);
+    if (top) { box.insertBefore(hint, box.firstChild); box.insertBefore(top, hint); }
+    var fr = f.getBoundingClientRect(), ar = a.getBoundingClientRect();
+    if (f.offsetHeight < fh - 2 || ar.top < fr.bottom - 2 || ar.height < 20) {
+      f.style.height = ih; box.style.height = bh;
+      par.insertBefore(a, box.nextSibling);
+      if (top) { par.insertBefore(top, box); par.insertBefore(hint, box); }
+    } else if (getComputedStyle(box).position !== 'static') {
+      hideLoad_();
+      var ld = document.createElement('div');
+      ld.textContent = 'טופס ההרשמה נטען… ⏳';
+      ld.setAttribute('style', 'position:absolute;top:70px;left:50%;transform:translateX(-50%);' +
+        'padding:10px 18px;border-radius:20px;background:#fff;color:#333;font-size:17px;' +
+        'font-weight:bold;box-shadow:0 1px 6px rgba(0,0,0,.25);pointer-events:none;' +
+        'white-space:nowrap;direction:rtl;');
+      box.appendChild(ld);
+      LOAD_EL = ld;
+      setTimeout(function () { if (LOAD_EL === ld) hideLoad_(); }, 20000);
+    }
+    ESC_EL = top; HINT_EL = hint;
+  }
+  function revealEscape_() {
+    try {
+      if (formSpoke) return;
+      if (ESC_EL) ESC_EL.style.display = 'block';
+      if (HINT_EL) HINT_EL.style.display = 'block';
+    } catch (e) {}
+  }
+  var FORM_FRAME = null;   // set by wireIframes; the v3.3 listener's identity check depends on it
+  function wireIframes() {
+    var frames = document.querySelectorAll('iframe');
+    for (var i = 0; i < frames.length; i++) {
+      var f = frames[i], src = f.getAttribute('src') || '';
+      if (src.indexOf('script.google.com/macros') < 0 && src.indexOf(SB) < 0) continue;
+      FORM_FRAME = f;   // held for the listener's source-window identity check (see v3.3 block)
+
+      var cred = false;
+      try { if ('credentialless' in f && !f.credentialless) { f.credentialless = true; cred = true; } } catch (e) {}
+      if (src.indexOf('mls=') < 0) {
+        if (++WN > 6) continue;
+        var act = (src.match(/[?&]activity=([^&]+)/) || [])[1] || '';
+        var pairs = ['mls=' + encodeURIComponent(MLS)];
+        UTM_KEYS.forEach(function (k) {
+          var v = CTX[k];
+          if (v) pairs.push(encodeURIComponent(k) + '=' + encodeURIComponent(v));
+        });
+        if (CTX.fbclid) pairs.push('fbclid=' + encodeURIComponent(CTX.fbclid));
+        if (CTX.gclid) pairs.push('gclid=' + encodeURIComponent(CTX.gclid));
+        if (CTX.fbp)    pairs.push('fbp='    + encodeURIComponent(CTX.fbp));
+        pairs.push('path=' + encodeURIComponent(CTX.path || ''));
+        var ns = src + (src.indexOf('?') >= 0 ? '&' : '?') + pairs.join('&');
+        f.setAttribute('src', st_(ns) || ns);
+        if (act) CTX.activity_code = decodeURIComponent(act);
+      } else if (st_(src)) {
+        f.setAttribute('src', st_(src));
+      } else if (cred) {
+        f.setAttribute('src', src);   // already tagged: reload once so the flag applies
+      }
+
+      try { placeEsc_(f); } catch (e) {}
+
+      if (!f.getAttribute('data-ml-lo')) {
+        f.setAttribute('data-ml-lo', '1');
+        f.addEventListener('load', function () {
+          beacon('frame_load');
+          if (IB_ !== 'no') setTimeout(revealEscape_, 8000);
+          setTimeout(hideLoad_, 2500);
+        });
+        f.addEventListener('error', function () { beacon('frame_error'); });
+      }
+      if (!f.getAttribute('data-ml-io') && window.IntersectionObserver) {
+        f.setAttribute('data-ml-io', '1');
+        try {
+          new IntersectionObserver(function (entries, obs) {
+            for (var j = 0; j < entries.length; j++) {
+              if (entries[j].isIntersecting && !sentVisible) {
+                sentVisible = true;
+                beacon('form_visible', { detail: { ratio: Math.round((entries[j].intersectionRatio || 0) * 100), lz: f.loading || '-' } });
+                obs.disconnect();
+              }
+            }
+          }, { threshold: 0 }).observe(f);
+        } catch (e) {}
+      }
+    }
+  }
+
+  var bound = 0;
+  function wireCtas() {
+    var cands = document.querySelectorAll('a, button, [role="button"]');
+    for (var i = 0; i < cands.length; i++) {
+      var el = cands[i];
+      if (el.getAttribute('data-ml-cta')) continue;
+      if (el.closest && el.closest('[data-ml-cta]')) continue;     // inside an already-bound CTA
+      var txt = String(el.textContent || '').replace(/\s+/g, ' ').trim();
+      var href = '';
+      try { href = String(el.getAttribute('href') || ''); } catch (e) {}
+      var isTel = href.toLowerCase().indexOf('tel:') === 0;
+      if (!isTel && (!txt || txt.length > 60 || !CTA_TEXT.test(txt))) continue;
+      el.setAttribute('data-ml-cta', '1');
+      bound++;
+      (function (label) {
+        el.addEventListener('click', function () {
+          beacon('cta_click', { detail: { label: label.slice(0, 60) } });
+        });
+      })(isTel ? (txt ? txt + ' [tel]' : 'tel') : txt);
+    }
+  }
+
+  wireIframes(); wireCtas();
+
+  try {
+    fetch(SB + 'index.json').then(function (r) { return r.json(); }).then(function (j) {
+      if (!j || !j.codes || !(Date.now() - j.t < 864e5)) return;
+      var o = page.get('mlstatic'), h = 0;
+      for (var i = 0; i < MLS.length; i++) h = (h * 31 + MLS.charCodeAt(i)) % 100;
+      IDX = j;
+      STAT = o === '1' || (o !== '0' && j.on === true && h < j.pct);
+      wireIframes();
+    }).catch(function () {});
+  } catch (e) {}
+
+  var LATE = false, OT = 0;
+  var obs = new MutationObserver(function () {
+    if (!LATE) { wireIframes(); wireCtas(); return; }
+    if (!OT) OT = setTimeout(function () { OT = 0; wireIframes(); }, 400);
+  });
+  obs.observe(document.documentElement, { childList: true, subtree: true });
+
+  setTimeout(function () {
+    LATE = true;
+    beacon('cta_bind', { detail: { count: bound, v: SNIPPET_V,
+                                   g: (typeof gtag === 'function') ? 1 : 0,
+                                   d: (typeof window.dataLayer === 'undefined') ? 0 : 1,
+                                   f: FORM_FRAME ? 1 : 0,
+                                   c: (FORM_FRAME && FORM_FRAME.credentialless) ? 1 : 0,
+                                   s: SPOKE_MS,
+                                   t: STAT ? 1 : 0, n: WN } });
+  }, 15000);
+
+  try {
+  window.addEventListener('message', function (ev) {
+    var d = ev && ev.data;
+    if (!d || typeof d.type !== 'string' || d.type.indexOf('makelab-form-') !== 0) return;
+
+    if (!FORM_FRAME) return;
+    var fw = FORM_FRAME.contentWindow, okSrc = (ev.source === fw);
+    if (!okSrc && fw) { try { for (var q = 0; q < fw.frames.length && q < 4 && !okSrc; q++) {
+      var kid = fw.frames[q];
+      if (ev.source === kid) { okSrc = true; break; }
+      try { for (var r = 0; r < kid.frames.length && r < 4; r++) {
+        if (ev.source === kid.frames[r]) { okSrc = true; break; } } } catch (e3) {}
+    } } catch (e) {} }
+    if (!okSrc) return;
+    try { var og = String(ev.origin || '');
+      if (og.indexOf('.googleusercontent.com') < 0 && og + '/makelab-forms/' !== SB) return; } catch (e) { return; }
+
+    formSpoke = true;
+    if (!SPOKE_MS) { try { SPOKE_MS = Math.round(performance.now()) || 1; } catch (e) { SPOKE_MS = 1; } }
+    hideLoad_();
+
+    if (d.type === 'makelab-form-height') return;
+
+    if (d.type === 'makelab-form-registered') {
+      if (GA_CONV && !d.waitlist) {
+        try {
+          if (typeof gtag === 'function') {
+            gtag('event', 'conversion', { send_to: GA_CONV, transaction_id: d.reg });
+          }
+        } catch (e) {}
+      }
+      return;
+    }
+    if (d.type === 'makelab-form-scrolltop') return;
+  }, false);
+  } catch (e) { /* no listener on this page; beacons and CTA binding continue unaffected */ }
+
+})();
+</script>
