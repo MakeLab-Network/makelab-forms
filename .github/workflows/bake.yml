@@ -52,3 +52,11 @@ jobs:
           path: _site
       - id: deploy
         uses: actions/deploy-pages@v4
+      # The health signal. Runs only when everything above succeeded; a failure HERE must not
+      # fail the run (the pages are already published), so it ends in `|| true`.
+      - name: Tell the form backend the bake was published
+        if: success()
+        run: |
+          Q=$(node -e "const s=require('./_bake.json');console.log(['n','changed','failed','removed'].map(k=>k+'='+s[k]).join('&'))")
+          curl -sL --max-time 90 "https://script.google.com/macros/s/AKfycbzWooioKsEVMKlFzc_0QI9VwDCEWuNXivXCblEmo8sAQWyChyN9UFYxQ6FSRhMXU0gKjA/exec?bake=done&$Q" | head -c 400 || true
+          echo
