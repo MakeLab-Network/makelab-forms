@@ -1,5 +1,7 @@
 # Bakes the registration-form pages and publishes them on GitHub Pages.
 # Hourly, on demand, and whenever the switch or the bake tool changes.
+# 24/12/2026 02:57 (Israel): re-pushed with this comment only. No timer-started run had appeared after two
+# timer times (01:17, 02:17); nothing else in this file changed.
 name: bake
 on:
   schedule:
