@@ -6,7 +6,7 @@
     
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="robots" content="noindex">
-  <meta name="ml-static" content="MCW1078|1798066794158">
+  <meta name="ml-static" content="MCW1078|1798221608627">
   <title>הרשמה — פורטרט משפחתי בהרכבה עצמית (Assemblage) - פעילות קהילתית ליום המשפחה</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
   <link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
@@ -284,6 +284,16 @@
     
         <div id="form-panel">
       
+      <h1 id="alone-title" class="hidden" style="margin:0 0 14px;color:#26374b;font-size:20px;line-height:1.35;font-weight:700">פורטרט משפחתי בהרכבה עצמית (Assemblage) - פעילות קהילתית ליום המשפחה</h1>
+      <script data-alone-title="1">
+        (function () {
+          var alone = false;
+                    try { alone = (window.top === window.self); } catch (e) { alone = false; }
+                    if (!alone) return;
+          try { var h = document.getElementById('alone-title'); if (h) h.className = ''; } catch (e2) {}
+        })();
+      </script>
+      
       
 
       <form id="reg-form" onsubmit="return false;">
@@ -455,6 +465,14 @@
     
     
     var DUP_TEST = false;
+    
+    
+    
+    
+    
+    
+    
+    var TEST_PAYTAB_ = false;
     var FORM_FIELDS = [{"key":"childName","label":"שם הילד/ה","type":"text","required":false,"options":[],"columnHeader":"שם הילד/ה","order":1,"defaultValue":"","min":"","max":""},{"key":"childAge","label":"גיל הילד/ה","type":"number","required":false,"options":[],"columnHeader":"גיל הילד/ה","order":2,"defaultValue":"","min":"","max":""},{"key":"howHeard","label":"איך שמעת עלינו?","type":"select","required":false,"options":["חברים","פייסבוק","גוגל","אתר מייקלאב","שלט בעיר","אחר"],"columnHeader":"איך שמעת עלינו?","order":3,"defaultValue":"","min":"","max":""},{"key":"notes","label":"הערות","type":"textarea","required":false,"options":[],"columnHeader":"הערות","order":4,"defaultValue":"","min":"","max":""}];
     var FORM_CORE = {"participants":{"defaultValue":1,"min":1,"max":10,"enabled":true},"consent":{"defaultValue":"","min":"","max":"","enabled":true}};
     var FORM_CONSENT = {"ok":true,"key":"default","version":"v2","checkboxLabel":"קראתי ואני מאשר/ת את התנאים.","smallPrint":"אפשר לבטל את ההשתתפות מכל סיבה שהיא ולקבל החזר מלא ובתנאי שהביטול התבקש ואושר עד שבועיים לפני הפעילות. ביטול עד שבוע לפני הפעילות יזכה ב-50% החזר. ביטולים בשבוע האחרון לא יזכו בהחזר אלא אם המבטל יביא מישהו אחר שימלא את מקומו. הרישום והתשלום אינם מהווים אישור השתתפות. למארגנים הזכות לבטל רישום עקב חוסר מקום או מכל סיבה שהיא. המייקלאב מצולם ומוקלט, במהלך הפעילות מצולמים לעיתים תמונות וסרטונים שלעיתים מפורסמים ברשתות החברתיות ובפרסומים של המייקלאב (לא מועברים לצדדים שלישיים, לצילומי תקריב פנים וכו' מבקשים אישור מיוחד בנפרד) פרטי הקשר שמסרתם ישמשו גם לעדכונים על פעילויות מייקלאב. אפשר לבקש להפסיק בכל עת, ונכבד זאת.","linkText":"","linkUrl":"","enabled":true,"source":"config","enabledForActivity":true};
@@ -499,7 +517,7 @@
     
     
     var STATIC_API_ = "https://script.google.com/macros/s/AKfycbzWooioKsEVMKlFzc_0QI9VwDCEWuNXivXCblEmo8sAQWyChyN9UFYxQ6FSRhMXU0gKjA/exec";
-    var BAKED_AT_ = 1798066794158;
+    var BAKED_AT_ = 1798221608627;
     var staticUserPickedDate_ = false;
     (function staticBoot_() {
       var q = {};
@@ -537,6 +555,7 @@
       FUNNEL.form_deployment = "static-v1";
       TEST_MODE = (q.test === '1' || String(q.test).toLowerCase() === 'true');
       DUP_TEST = TEST_MODE && q.dup === '1';
+      TEST_PAYTAB_ = TEST_MODE && q.paytab === '1';
 
       
       
@@ -549,6 +568,7 @@
             'margin-bottom:12px;font-weight:700;line-height:1.5;font-size:14px';
           tb.textContent = '🧪 מצב בדיקה (לצוות בלבד) — דף סטטי. ההרשמה תישמר בגיליון בדיקה (TEST_) ' +
             'ולא בטבלת ההרשמות של הפעילות. לא נוצר משתמש ולא ייפתח דף תשלום.';
+          if (TEST_PAYTAB_ === true) tb.textContent = tb.textContent.replace(' ולא ייפתח דף תשלום', '') + ' בבדיקה הזו, בשונה מהרגיל: לחיצה על הכפתור תפתח את דף התשלום האמיתי. לא לשלם שם - רק לראות אם ואיך הוא נפתח.';
           wrap.insertBefore(tb, wrap.firstChild);
         } catch (be) {}
       }
@@ -569,6 +589,14 @@
                 
                 
                 headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+                
+                
+                
+                
+                
+                
+                
+                keepalive: true,
                 body: JSON.stringify({ op: 'submit', payload: payload })
               }).then(function (r) {
                 if (!r.ok) throw new Error('HTTP ' + r.status);
@@ -648,6 +676,136 @@
             .catch(function () { resolve(''); });
         } catch (err) { resolve(''); }
       });
+    }
+
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    var REG_STASH_ = { cid: '', acked: false, inFlight: false, lostAnswer: false, seq: 0 };
+    var REG_STASH_TIMEOUT_MS_ = 7000;
+    var PAY_TAB_OPENED_ = false;   
+    
+    
+    
+    
+    
+    
+    var REG_HELD_TEXT_ = '✓ הפרטים שלך התקבלו ונשמרו אצלנו. אין צורך להמתין בדף - אנחנו משלימים את הרישום.';
+    var REG_HELD_NO_ANSWER_TEXT_ = 'הפרטים שלך נשמרו אצלנו, אבל האישור הסופי לא הגיע לדף. ' +
+      'נשלים את הרישום בדקות הקרובות — אין צורך למלא שוב.';
+
+    
+
+    function regCid_() {
+      if (REG_STASH_.cid) return REG_STASH_.cid;
+      var s = '';
+      try {
+        var a = new Uint8Array(12);
+        (window.crypto || window.msCrypto).getRandomValues(a);
+        for (var i = 0; i < a.length; i++) s += ('0' + a[i].toString(16)).slice(-2);
+      } catch (e) { s = ''; }
+      if (s.length < 24) {
+        s = (Math.random().toString(36).slice(2) + Math.random().toString(36).slice(2) +
+             '000000000000000000000000').replace(/[^a-z0-9]/g, '').slice(0, 24);
+      }
+      REG_STASH_.cid = 'c' + new Date().getTime().toString(36) + '-' + s;
+      return REG_STASH_.cid;
+    }
+
+    
+
+    function regWaitTexts_(show) {
+      try {
+        var p = document.querySelector('#processing p');
+        if (p) { if (show) p.classList.remove('hidden'); else p.classList.add('hidden'); }
+        var s = document.getElementById('status');
+        if (s && !show && /(^|\s)info(\s|$)/.test(s.className) && s.querySelector('.spin')) s.classList.add('hidden');
+      } catch (e) {}
+    }
+
+    
+
+    function regHeldNote_(show) {
+      try {
+        var n = document.getElementById('stash-ack');
+        if (!show) { if (n) n.classList.add('hidden'); regWaitTexts_(true); return; }
+        if (!n) {
+          n = document.createElement('div');
+          n.id = 'stash-ack';
+          n.setAttribute('role', 'status');
+          n.setAttribute('aria-live', 'polite');
+          n.style.cssText = 'margin:10px 0;padding:10px 12px;border-radius:8px;background:#e8f5e9;' +
+            'color:#1b5e20;font-weight:700;line-height:1.5';
+          var anchor = document.getElementById('processing') || document.getElementById('status');
+          anchor.parentNode.insertBefore(n, anchor.nextSibling);
+        }
+        n.textContent = REG_HELD_TEXT_;
+        n.classList.remove('hidden');
+        regWaitTexts_(false);
+        reportHeight();
+      } catch (e) {}
+    }
+
+    function regStashSend_(payload) {
+      try {
+        if (!FUNNEL || !FUNNEL.url || typeof fetch !== 'function') return;
+        var seq = ++REG_STASH_.seq;
+        REG_STASH_.acked = false;
+        REG_STASH_.lostAnswer = false;
+        var body = JSON.stringify({ event: 'reg_values', cid: payload.cid, payload: payload });
+        var hdr = { 'Content-Type': 'text/plain;charset=utf-8' };
+        var fellBack = false;
+        var fallback = function () {
+          if (fellBack) return;
+          fellBack = true;
+          try {
+            fetch(FUNNEL.url, { method: 'POST', mode: 'no-cors', headers: hdr, keepalive: true, body: body })
+              .catch(function () {});
+          } catch (eF) {}
+        };
+        
+        
+        var timer = setTimeout(fallback, REG_STASH_TIMEOUT_MS_);
+        var sent = null;
+        try {
+          
+          
+          sent = fetch(FUNNEL.url, { method: 'POST', headers: hdr, keepalive: true, body: body });
+        } catch (eS) { sent = null; }
+        if (!sent) { clearTimeout(timer); fallback(); return; }
+        sent.then(function (r) { return r.json(); }).then(function (res) {
+          clearTimeout(timer);
+          
+          if (!res || res.ok !== true || res.stored !== true) return;
+          if (seq !== REG_STASH_.seq) return;          
+          REG_STASH_.acked = true;
+          if (REG_STASH_.inFlight) regHeldNote_(true);
+          
+          
+          
+          else if (REG_STASH_.lostAnswer) showStatus(REG_HELD_NO_ANSWER_TEXT_, 'info');
+        }).catch(function () { clearTimeout(timer); fallback(); });
+      } catch (e) {}
     }
 
     function funnelBeacon(event, extra) {
@@ -1288,6 +1446,12 @@
         });
       } catch (eSc) {}   
 
+      
+      
+      
+      try { payload.cid = regCid_(); regStashSend_(payload); } catch (eSt) {}
+      REG_STASH_.inFlight = true;
+
       google.script.run
         .withSuccessHandler(onOk)
         .withFailureHandler(onErr)
@@ -1331,9 +1495,29 @@
       
       
       
-      if (TEST_MODE === true) {
+      if (TEST_MODE === true && TEST_PAYTAB_ !== true) {
         try { ev.preventDefault(); } catch (e0b) {}
         try { onSubmit(); } catch (e1b) {}
+        return false;
+      }
+
+      
+      
+      
+      
+      
+      if (PAY_TAB_OPENED_ === true) {
+        try { ev.preventDefault(); } catch (e0c) {}
+        var again = false;
+        try { again = (onSubmit() === true); } catch (e1c) { again = false; }
+        if (again) {
+          try {
+            hide('submit-btn'); hide('submit-note');
+            var pr2 = document.getElementById('processing');
+            if (pr2) pr2.classList.remove('hidden');
+            reportHeight();
+          } catch (e4c) {}
+        }
         return false;
       }
 
@@ -1347,6 +1531,7 @@
       
       
       try { funnelPayRedirect(PAYMENT_URL, 'oneclick-newtab'); } catch (e3) {}
+      PAY_TAB_OPENED_ = true;
       
       try {
         hide('submit-btn'); hide('submit-note');
@@ -1358,7 +1543,21 @@
     }
 
     function onOk(res) {
+      
+      REG_STASH_.inFlight = false;
+      REG_STASH_.lostAnswer = false;
+      regHeldNote_(false);
       if (!res || !res.ok) {
+        
+        
+        
+        
+        
+        if (!dupAddInFlight) {
+          hide('processing');
+          var rsb = document.getElementById('submit-btn');
+          if (rsb) rsb.classList.remove('hidden');
+        }
         document.getElementById('submit-btn').disabled = false;
         
         
@@ -1441,6 +1640,7 @@
       
       hide('dup-cta');
       dupAddInFlight = false;
+      REG_STASH_.cid = '';   
 
       var isWaitlist = submittedWaitlist;
       var titleEl = document.getElementById('success-title');
@@ -1716,6 +1916,8 @@
     } catch (e) {}
 
     function onErr(err) {
+      REG_STASH_.inFlight = false;
+      regHeldNote_(false);
       
       
       hide('processing');
@@ -1737,7 +1939,13 @@
         var sn = document.getElementById('submit-note'); if (sn) sn.classList.remove('hidden');
       }
       var msg = (err && err.message) ? err.message : String(err);
-      showStatus('שגיאת רשת: ' + msg, 'error');
+      
+      
+      
+      
+      
+      if (REG_STASH_.acked) showStatus(REG_HELD_NO_ANSWER_TEXT_, 'info');
+      else { REG_STASH_.lostAnswer = true; showStatus('שגיאת רשת: ' + msg, 'error'); }
       reportHeight();
     }
 
