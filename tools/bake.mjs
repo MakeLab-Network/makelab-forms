@@ -90,9 +90,12 @@ for (const f of fs.readdirSync(OUT)) {
   const code = f.replace(/\.html$/, '');
   if (f.endsWith('.html') && !codes.includes(code)) { fs.unlinkSync(path.join(OUT, f)); removed++; }
 }
-const out = { v: 1, on: sw.on === true, pct: Math.max(0, Math.min(100, Number(sw.pct) || 0)), t: Date.now(), n: Object.keys(index).length, codes: index };
+const out = { v: 1, on: sw.on === true, pct: Math.max(0, Math.min(100, Number(sw.pct) || 0)), t: Date.now(), n: Object.keys(index).length,
+  // btn (26/12/2026): the first-screen registration button of the Wix snippet (v3.16+). The number is its
+  // distance from the bottom of a phone screen in px; 0 or absent = the button is OFF for visitors.
+  btn: Math.max(0, Math.min(400, Math.round(Number(sw.btn) || 0))), codes: index };
 fs.writeFileSync(path.join(ROOT, 'index.json'), JSON.stringify(out) + '\n');
-console.log('changed:', changed, 'unchanged:', kept, 'removed:', removed, 'in index:', out.n, 'on:', out.on, 'pct:', out.pct);
+console.log('changed:', changed, 'unchanged:', kept, 'removed:', removed, 'in index:', out.n, 'on:', out.on, 'pct:', out.pct, 'btn:', out.btn);
 // For the workflow's last step, which reports the published bake to the form backend (the
 // health signal: ProcessHealth row wixreg:static_bake). Not committed, not published.
 fs.writeFileSync(path.join(ROOT, '_bake.json'), JSON.stringify({ n: out.n, changed, failed: nBad, removed }) + '\n');
