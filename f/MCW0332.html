@@ -15,7 +15,7 @@
 
   <meta name="robots" content="noindex">
 
-  <meta name="ml-static" content="MCW0332|1798566364910">
+  <meta name="ml-static" content="MCW0332|1798570842047">
 
   <title>הרשמה — ליצן מרקד – בובת משיכה (Jumping Jack)  - פעילות קהילתית לפורים</title>
 
@@ -781,7 +781,7 @@
 
     var STATIC_API_ = "https://script.google.com/macros/s/AKfycbzWooioKsEVMKlFzc_0QI9VwDCEWuNXivXCblEmo8sAQWyChyN9UFYxQ6FSRhMXU0gKjA/exec";
 
-    var BAKED_AT_ = 1798566364910;
+    var BAKED_AT_ = 1798570842047;
 
     var staticUserPickedDate_ = false;
 
@@ -881,7 +881,7 @@
 
           tb.textContent = '🧪 מצב בדיקה (לצוות בלבד) — דף סטטי. ההרשמה תיכתב בטבלת ההרשמות הרגילה של הפעילות, והשם יתחיל במילה «בדיקה». ' +
 
-            'אחרי הבדיקה יש לסמן את השורה «לא נספר» בעמודת המשתתפים. לא נשלח דיווח לפייסבוק ולא ייפתח דף תשלום.';
+            'אחרי הבדיקה יש לסמן את השורה «לא נספר» בעמודת המשתתפים וגם בעמודת התוצרים. לא נשלח דיווח לפייסבוק ולא ייפתח דף תשלום.';
 
           if (TEST_PAYTAB_ === true) tb.textContent = tb.textContent.replace(' ולא ייפתח דף תשלום', '') + ' בבדיקה הזו, בשונה מהרגיל: לחיצה על הכפתור תפתח את דף התשלום האמיתי. לא לשלם שם - רק לראות אם ואיך הוא נפתח.';
 
@@ -3120,7 +3120,7 @@
 
           (/^TEST_/.test(String(res.tab || '')) ? '' :
 
-            '<br><b>יש לסמן את השורה «לא נספר» בעמודת המשתתפים.</b> השם בשורה מתחיל במילה «בדיקה».') +
+            '<br><b>יש לסמן את השורה «לא נספר» בעמודת המשתתפים וגם בעמודת התוצרים.</b> השם בשורה מתחיל במילה «בדיקה».') +
 
           (res.paymentUrl
 
