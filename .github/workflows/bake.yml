@@ -32,6 +32,10 @@ jobs:
       url: ${{ steps.deploy.outputs.page_url }}
     steps:
       - uses: actions/checkout@v4
+        # A run that waited for another one must start from the newest main, not from the commit it was
+        # queued on: else its push is rejected (4 failed runs 25-29/12/2026, Avi's report #589).
+        with:
+          ref: main
       - uses: actions/setup-node@v4
         with:
           node-version: 20
