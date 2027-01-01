@@ -51,7 +51,7 @@ jobs:
       - name: Assemble the site
         run: |
           mkdir _site
-          cp -r f index.json _site/
+          cp -r f index.json org.html _site/
           touch _site/.nojekyll
           printf '<!doctype html><meta charset="utf-8"><meta name="robots" content="noindex"><title>MakeLab</title><p><a href="https://www.makelab.org.il/">makelab.org.il</a></p>\n' > _site/index.html
       - uses: actions/configure-pages@v5
