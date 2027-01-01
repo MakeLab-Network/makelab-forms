@@ -15,7 +15,7 @@
 
   <meta name="robots" content="noindex">
 
-  <meta name="ml-static" content="MCW0303|1798570820972">
+  <meta name="ml-static" content="MCW0303|1798841381462">
 
   <title>הרשמה — סדנת צריבה על זכוכית (Etching)</title>
 
@@ -692,7 +692,7 @@
 
     var TEST_PAYTAB_ = false;
 
-    var FORM_FIELDS = [{"key":"howHeard","label":"איך שמעת עלינו?","type":"select","required":true,"options":["פייסבוק","אינסטגרם","וואטסאפ","חברים","מייל","גוגל","מיטאפ-Meetup"],"columnHeader":"איך שמעת עלינו?","order":2,"defaultValue":"","min":"","max":""},{"key":"notes","label":"הערות","type":"textarea","required":false,"options":[],"columnHeader":"הערות","order":3,"defaultValue":"","min":"","max":""}];
+    var FORM_FIELDS = [{"key":"howHeard","label":"איך שמעת עלינו?","type":"select","required":true,"options":["פייסבוק","אינסטגרם","וואטסאפ","חברים או משפחה","חיפוש בגוגל","מייל ממייקלאב","כבר מכירים את מייקלאב","מיטאפ (Meetup)","שלט, פלייר או פרסום עירוני","אחר","לא זוכר/ת"],"columnHeader":"איך שמעת עלינו?","order":2,"defaultValue":"","min":"","max":""},{"key":"notes","label":"הערות","type":"textarea","required":false,"options":[],"columnHeader":"הערות","order":3,"defaultValue":"","min":"","max":""}];
 
     var FORM_CORE = {"participants":{"defaultValue":1,"min":1,"max":10,"enabled":true},"consent":{"defaultValue":"","min":"","max":"","enabled":true}};
 
@@ -781,7 +781,7 @@
 
     var STATIC_API_ = "https://script.google.com/macros/s/AKfycbzWooioKsEVMKlFzc_0QI9VwDCEWuNXivXCblEmo8sAQWyChyN9UFYxQ6FSRhMXU0gKjA/exec";
 
-    var BAKED_AT_ = 1798570820972;
+    var BAKED_AT_ = 1798841381462;
 
     var staticUserPickedDate_ = false;
 
@@ -1955,6 +1955,98 @@
 
     
 
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    function heardCode_(label) {
+
+      var s = String(label == null ? '' : label).replace(/\s+/g, ' ').trim();
+
+      if (!s || s === '--') return '';
+
+      var low = s.toLowerCase();
+
+      var has = function (w) { return s.indexOf(w) !== -1; };
+
+      if (has('לא זוכר')) return 'unsure';   
+
+      if (has('וואטסאפ') || has('ווטסאפ') || low.indexOf('whatsapp') !== -1) return 'whatsapp';
+
+      if (has('פייסבוק') || low.indexOf('facebook') !== -1) return 'facebook';
+
+      if (has('אינסטגרם') || low.indexOf('instagram') !== -1) return 'instagram';
+
+      if (has('מיטאפ') || low.indexOf('meetup') !== -1) return 'meetup';
+
+      if (has('גוגל') || low.indexOf('google') !== -1) return 'google';
+
+      if (has('מכירים')) return 'known';
+
+      if (has('מייל') || has('דוא')) return 'email';
+
+      if (has('חבר') || has('משפח')) return 'friend';
+
+      if (has('שלט') || has('פלייר') || has('עירוני')) return 'sign';
+
+      if (has('אתר')) return 'site';
+
+      if (has('אחר')) return 'other';
+
+      return 'x';
+
+    }
+
+
+
+    
+
+    
+
+    function heardDetail_(d) {
+
+      try {
+
+        var el = document.getElementById('wf-howHeard');
+
+        var c = el ? heardCode_(el.value) : '';
+
+        if (c) d.hh = c;
+
+      } catch (e) {}
+
+      return d;
+
+    }
+
+
+
+    
+
+    
+
+    
+
+    
+
+    
+
     var WAITLIST_WITH_DATES = T.waitlistOption;
 
     var WAITLIST_NO_DATES   = T.waitlistOptionShort;
@@ -2633,7 +2725,7 @@
 
           session_date: selectedDate(),
 
-          detail: { waitlist: !!submittedWaitlist, attempt: funnelSubmitAttempts_ }
+          detail: heardDetail_({ waitlist: !!submittedWaitlist, attempt: funnelSubmitAttempts_ })
 
         });
 
@@ -3260,7 +3352,7 @@
 
             
 
-            detail: { waitlist: !!isWaitlist, reg: (res && res.regToken) || '' }
+            detail: heardDetail_({ waitlist: !!isWaitlist, reg: (res && res.regToken) || '' })
 
           });
 
