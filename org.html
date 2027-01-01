@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>פעילות לקבוצה במייקלאב - טופס פנייה</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Rubik:wght@700;800&family=Heebo:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#fff;color:#15171C;font:17px/1.6 Heebo,system-ui,sans-serif}
+main{max-width:640px;margin:0 auto;padding:24px 20px 32px}
+h1{margin:0 0 6px;font:800 30px/1.2 Rubik,sans-serif}
+.lead{margin:0 0 22px;color:#4A4E59}
+label{display:block;margin:0 0 16px;font-weight:700}
+label small{font-weight:400;color:#5D616B}
+input,textarea{display:block;width:100%;margin-top:6px;padding:12px 14px;font:inherit;font-weight:400;color:inherit;background:#fff;border:1.5px solid #858A96;border-radius:12px}
+input[type=tel],input[type=email]{direction:ltr;text-align:right}
+textarea{min-height:110px;resize:vertical}
+input:focus,textarea:focus{outline:3px solid #FFD23F;outline-offset:1px;border-color:#15171C}
+[aria-invalid=true]{border-color:#B3261E}
+.err{display:block;color:#B3261E;font-weight:500;font-size:15px;margin-top:4px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:0 16px}
+@media (max-width:480px){.two{grid-template-columns:1fr}}
+button{width:100%;padding:16px 28px;border:0;border-radius:999px;background:#FFD23F;color:#15171C;font:700 18px Heebo,sans-serif;cursor:pointer}
+button:focus-visible{outline:3px solid #15171C;outline-offset:2px}
+button[disabled]{opacity:.65;cursor:default}
+.hp{position:absolute;right:-9999px;width:1px;height:1px;overflow:hidden}
+#note{margin:14px 0 0;padding:12px 14px;border-radius:12px;background:#FCEDEC}
+#done{padding:28px 0}
+a{color:#1F3BD6}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<main>
+<form id="f" novalidate>
+<h1>פעילות לקבוצה שלכם</h1>
+<p class="lead">ממלאים בדקה, ואנחנו חוזרים אליכם לשיחה קצרה.</p>
+<label>שם הארגון<input name="org" maxlength="120" autocomplete="organization" required></label>
+<label>איש או אשת קשר<input name="contact" maxlength="80" autocomplete="name" required></label>
+<div class="two">
+<label>טלפון<input name="phone" type="tel" maxlength="30" autocomplete="tel" required></label>
+<label>מייל <small>(לא חובה)</small><input name="email" type="email" maxlength="120" autocomplete="email"></label>
+</div>
+<label>מה מעניין אתכם?<textarea name="interest" maxlength="1500" required></textarea></label>
+<div class="two">
+<label>כמה אנשים, בערך? <small>(לא חובה)</small><input name="people" maxlength="60"></label>
+<label>מתי, בערך? <small>(לא חובה)</small><input name="when" maxlength="120"></label>
+</div>
+<div class="hp" aria-hidden="true"><input name="website" tabindex="-1" autocomplete="off"></div>
+<button id="b" type="submit">שליחה</button>
+<p id="note" role="alert" hidden></p>
+</form>
+<div id="done" tabindex="-1" role="status" hidden>
+<h1>תודה, קיבלנו את הפנייה</h1>
+<p class="lead">נחזור אליכם לשיחה קצרה.</p>
+</div>
+</main>
+<script>
+(function () {
+  var URL_ = 'https://script.google.com/macros/s/AKfycbxGDctiYdAn_HD-9P0kuLzdUuPzfo0mmfs7c3CwPAWbIy0rprKZFyXkN4h40_8xYFcTyg/exec';
+  var KEYS = ['org', 'contact', 'phone', 'email', 'interest', 'people', 'when'];
+  var f = document.getElementById('f'), b = document.getElementById('b'), note = document.getElementById('note'), done = document.getElementById('done');
+  var t0 = Date.now(), busy = false, rid = '';
+  // one id per request, kept over retries: the server stores the same id once
+  (function () { var a = new Uint8Array(12); crypto.getRandomValues(a); for (var i = 0; i < a.length; i++) rid += ('0' + a[i].toString(16)).slice(-2); })();
+
+  // inside the site page: tell it how tall the form is
+  function tall() { if (parent !== window) parent.postMessage({ makelabOrgForm: document.documentElement.offsetHeight }, '*'); }
+  if (window.ResizeObserver) new ResizeObserver(tall).observe(document.body);
+  window.addEventListener('load', tall);
+
+  function val(k) { return f.elements[k].value.trim(); }
+  function mark(k, text) {
+    var el = f.elements[k], old = el.parentNode.querySelector('.err');
+    if (old) old.remove();
+    el.removeAttribute('aria-invalid'); el.removeAttribute('aria-describedby');
+    if (!text) return true;
+    var s = document.createElement('span'); s.className = 'err'; s.id = 'e_' + k; s.textContent = text;
+    el.parentNode.appendChild(s); el.setAttribute('aria-invalid', 'true'); el.setAttribute('aria-describedby', s.id);
+    return false;
+  }
+  function check() {
+    var digits = val('phone').replace(/\D/g, '').length, first = null;
+    [['org', val('org') ? '' : 'נא למלא את שם הארגון'],
+     ['contact', val('contact') ? '' : 'נא למלא שם'],
+     ['phone', digits >= 9 && digits <= 15 ? '' : 'נא למלא מספר טלפון מלא'],
+     ['email', !val('email') || /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(val('email')) ? '' : 'כתובת המייל לא נראית תקינה'],
+     ['interest', val('interest') ? '' : 'כמה מילים על מה שמעניין אתכם']
+    ].forEach(function (x) { if (!mark(x[0], x[1]) && !first) first = f.elements[x[0]]; });
+    if (first) first.focus();
+    return !first;
+  }
+  function failed() {
+    note.innerHTML = 'הפנייה לא נשלחה. מה שכתבתם נשאר כאן, ואפשר ללחוץ שוב על «שליחה».<br>אפשר גם להתקשר: <a href="tel:03-5452654" target="_top" dir="ltr">03-5452654</a> או לכתוב ל־<a href="mailto:info@makelab.org.il" target="_top" dir="ltr">info@makelab.org.il</a>';
+    note.hidden = false; busy = false; b.disabled = false; b.textContent = 'שליחה';
+  }
+  f.addEventListener('submit', function (e) {
+    e.preventDefault();
+    if (busy || !check()) return;
+    busy = true; b.disabled = true; b.textContent = 'שולחים...'; note.hidden = true;
+    var fields = {}; KEYS.forEach(function (k) { fields[k] = val(k); });
+    var host = ''; try { host = document.referrer ? new URL(document.referrer).hostname : ''; } catch (x) {}
+    var stop = new AbortController(), timer = setTimeout(function () { stop.abort(); }, 45000);
+    fetch(URL_, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, signal: stop.signal,
+      body: JSON.stringify({ event: 'org_request', rid: rid, ms: Date.now() - t0, website: f.elements.website.value, page: host, fields: fields }) })
+      .then(function (r) { return r.json(); })
+      .then(function (j) { if (!j || j.stored !== true) throw new Error('not stored'); f.hidden = true; done.hidden = false; done.focus(); tall(); })
+      .catch(failed)
+      .then(function () { clearTimeout(timer); });
+  });
+})();
+</script>
+</body>
+</html>
